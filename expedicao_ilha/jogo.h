@@ -1,6 +1,13 @@
-#ifndef JOGO_H_INCLUDED
-#define JOGO_H_INCLUDED
+#ifndef JOGO_H
+#define JOGO_H
 
+typedef struct {
+char mapa[10][18];
+int i, j;
+int JogadorLinha;
+int JogadorColuna;
+int energia;
+int cristais;
+}Jogo;
 
-
-#endif // JOGO_H_INCLUDED
+#endif
