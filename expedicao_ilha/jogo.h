@@ -10,4 +10,6 @@ int energia;
 int cristais;
 }Jogo;
 
+int carregar_mapa(const char *nome_arquivo, Jogo *j);
+
 #endif

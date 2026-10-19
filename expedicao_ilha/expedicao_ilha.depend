@@ -1,0 +1,15 @@
+# depslib dependency file v1.0
+1791817075 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/eventos.c
+
+1791817075 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.c
+
+1792424228 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/main.c
+	"jogo.h"
+	<stdio.h>
+
+1792423471 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogo.h
+
+1792423387 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/mapa.c
+	<stdio.h>
+	"jogo.h"
+
