@@ -8,6 +8,7 @@ void iniciar_jogador(Jogador * jogador, Jogo *jogo)
     jogador->posicao_personagem.y = jogo->JogadorLinha * 40;
     jogador -> cor =BLUE; //define a cor azul
     jogador->ultimaColuna = jogo->JogadorColuna;
+    jogador->energia = ENERGIA;
 jogador->ultimaLinha = jogo->JogadorLinha;
     
     }
@@ -40,7 +41,7 @@ else if (IsKeyDown(KEY_W))
     if (coluna != jogador->ultimaColuna ||
         linha != jogador->ultimaLinha)
     {
-        jogo->energia -= 1;
+      jogador->energia -= 1;
 
         jogador->ultimaColuna = coluna;
         jogador->ultimaLinha = linha;
