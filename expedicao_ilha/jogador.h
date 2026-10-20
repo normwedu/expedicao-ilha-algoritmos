@@ -1,6 +1,6 @@
 
-#ifndef jogador
-#define jogador
+#ifndef JOGADOR_H
+#define JOGADOR_H
 
 #include "raylib.h" //inclusão do raylib no código
 
