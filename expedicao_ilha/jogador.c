@@ -7,6 +7,8 @@ void iniciar_jogador(Jogador * jogador, Jogo *jogo)
     jogador->posicao_personagem.x = jogo->JogadorColuna * 40;
     jogador->posicao_personagem.y = jogo->JogadorLinha * 40;
     jogador -> cor =BLUE; //define a cor azul
+    jogador->ultimaColuna = jogo->JogadorColuna;
+jogador->ultimaLinha = jogo->JogadorLinha;
     
     }
   void atualizar_jogador(Jogador *jogador, Jogo *jogo)
@@ -16,28 +18,35 @@ void iniciar_jogador(Jogador * jogador, Jogo *jogo)
     float horizontalX = jogador->posicao_personagem.x;
     float verticalY = jogador->posicao_personagem.y;
 
-    if (IsKeyDown(KEY_D))
-        horizontalX += velocidade;
-
-    if (IsKeyDown(KEY_A))
-        horizontalX -= velocidade;
-
-    if (IsKeyDown(KEY_S))
-        verticalY += velocidade;
-
-    if (IsKeyDown(KEY_W))
-        verticalY -= velocidade;
+   if (IsKeyDown(KEY_D))
+    horizontalX += velocidade;
+else if (IsKeyDown(KEY_A))
+    horizontalX -= velocidade;
+else if (IsKeyDown(KEY_S))
+    verticalY += velocidade;
+else if (IsKeyDown(KEY_W))
+    verticalY -= velocidade;
 
     int coluna = (int)(horizontalX + 20) / 40;
     int linha = (int)(verticalY + 20) / 40;
 
     if (linha >= 0 && linha < 10 &&
-        coluna >= 0 && coluna < 18 &&
-        jogo->mapa[linha][coluna] != '#')
+    coluna >= 0 && coluna < 18 &&
+    jogo->mapa[linha][coluna] != '#')
+{
+    jogador->posicao_personagem.x = horizontalX;
+    jogador->posicao_personagem.y = verticalY;
+
+    if (coluna != jogador->ultimaColuna ||
+        linha != jogador->ultimaLinha)
     {
-        jogador->posicao_personagem.x = horizontalX;
-        jogador->posicao_personagem.y = verticalY;
+        jogo->energia -= 1;
+
+        jogador->ultimaColuna = coluna;
+        jogador->ultimaLinha = linha;
     }
+}
+    
 }
     void desenhar_jogador(Jogador *jogador)
 {
