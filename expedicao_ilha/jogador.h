@@ -11,4 +11,10 @@ typedef struct {
     Color cor; //guarda a cor do personagem
 } Jogador; //finaliza e guarda as infos do personagem
 
-#endif // jogador
+void iniciar_jogador(Jogador *jogador); //inicializa o jogador quando o jogo começa
+void atualizar_jogador(Jogador *jogador); //atualiza conforme o jogo vai indo
+void desenhar_jogador(Jogador *jogador); // desenha o quadrado azul
+
+
+
+#endif 
