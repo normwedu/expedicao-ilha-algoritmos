@@ -10,6 +10,9 @@
 typedef struct {
     Vector2 posicao_personagem; //guarda as coordenadas do personagem do jogador
     Color cor; //guarda a cor do personagem
+  int energia;
+    int ultimaColuna;
+    int ultimaLinha;
 } Jogador; //finaliza e guarda as infos do personagem
 
 void iniciar_jogador(Jogador *jogador, Jogo *jogo);
