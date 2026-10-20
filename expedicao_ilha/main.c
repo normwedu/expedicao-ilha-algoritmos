@@ -1,4 +1,7 @@
 #include "jogo.h"
+#include "jogador.h"
+#include "eventos.h"
+#include "raylib"
 #include <stdio.h>
 
 int main () {
