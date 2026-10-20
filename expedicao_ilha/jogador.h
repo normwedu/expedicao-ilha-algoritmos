@@ -3,6 +3,7 @@
 #define JOGADOR_H
 
 #include "raylib.h" //inclusão do raylib no código
+#include "jogo.h"
 
 #define ENERGIA 40 //definição do quanto de energia que combinamos
 
@@ -11,9 +12,9 @@ typedef struct {
     Color cor; //guarda a cor do personagem
 } Jogador; //finaliza e guarda as infos do personagem
 
-void iniciar_jogador(Jogador *jogador); //inicializa o jogador quando o jogo começa
-void atualizar_jogador(Jogador *jogador); //atualiza conforme o jogo vai indo
-void desenhar_jogador(Jogador *jogador); // desenha o quadrado azul
+void iniciar_jogador(Jogador *jogador, Jogo *jogo);
+void atualizar_jogador(Jogador *jogador, Jogo *jogo);
+void desenhar_jogador(Jogador *jogador);
 
 
 
