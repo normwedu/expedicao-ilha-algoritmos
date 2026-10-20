@@ -6,7 +6,6 @@ char mapa[10][18];
 int i, j;
 int JogadorLinha;
 int JogadorColuna;
-int energia;
 int cristais;
 }Jogo;
 
