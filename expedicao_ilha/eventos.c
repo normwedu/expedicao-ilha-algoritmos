@@ -17,7 +17,7 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
 
     if (evento == 'C')
     {
-        jogo->cristais_coletados++;
+        jogo->cristais++;
         jogo->mapa[linha][coluna] = '.';
     }
     else if (evento == 'R')
