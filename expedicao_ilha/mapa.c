@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "jogo.h"
+#include <raylib.h>
 
 int carregar_mapa(const char *nome_arquivo, Jogo *j) {
 
@@ -32,4 +33,21 @@ fclose(arquivo);
 }
 
 return 1;
+}
+
+void desenhar_mapa(Jogo *j) {
+    int l, c;
+
+for (l = 0; l < 10; l++) {
+for (c = 0; c < 18; c++) {
+int x = c * 32;
+int y = l * 32;
+
+if (j->mapa[l][c] == '#') {
+DrawRectangle(x, y, 32, 32, DARKGRAY);
+} else {
+DrawRectangle(x, y, 32, 32, LIGHTGRAY);
+}
+}
+}
 }

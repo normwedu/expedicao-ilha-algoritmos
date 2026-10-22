@@ -6,15 +6,26 @@
 
 int main () {
 Jogo j;
+Jogador jogador;
+
+InitWindow(576, 320, "Expedição na Ilha dos Algoritmos");
+SetTargetFPS(30);
 
 if (carregar_mapa("mapa1.txt", &j)) {
-printf("Mapa carregado com sucesso!\n ");
-printf("Posição atual do jogador: [%d][%d]\n ", j.JogadorLinha, j.JogadorColuna);
-printf("Total de cristais: %d\n ", j.cristais);
+iniciar_jogador(&jogador, &j);
 } else {
-printf("Mapa com falha!\n ");
+CloseWindow();
+printf("Mapa com falha! Encerrando...\n");
 return 1;
 }
 
+while(!WindowShouldClose()) {
+BeginDrawing();
+ClearBackground(RAYWHITE);
+desenhar_mapa(&j);
+EndDrawing();
+}
+
+CloseWindow();
 return 0;
 }
