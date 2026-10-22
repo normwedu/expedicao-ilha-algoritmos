@@ -4,8 +4,8 @@
 
 void verificar_evento(Jogador *jogador, Jogo *jogo)
 {
-    int coluna = (int)(jogador->posicao_personagem.x + 20) / 40;
-    int linha = (int)(jogador->posicao_personagem.y + 20) / 40;
+    int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
+    int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
 
     if (linha < 0 || linha >= 10 ||
         coluna < 0 || coluna >= 18)
@@ -45,24 +45,24 @@ void desenhar_eventos(Jogo *jogo)
     {
         for (coluna = 0; coluna < 18; coluna++)
         {
-            int x = coluna * 40;
-            int y = linha * 40;
+            int x = coluna * 32;
+            int y = linha * 32;
 
             if (jogo->mapa[linha][coluna] == 'C')
             {
-                DrawCircle(x + 20, y + 20, 8, GOLD);
+                DrawCircle(x + 16, y + 16, 8, GOLD);
             }
             else if (jogo->mapa[linha][coluna] == 'R')
             {
-                DrawRectangle(x, y, 40, 40, GREEN);
+                DrawRectangle(x, y, 32, 32, GREEN);
             }
             else if (jogo->mapa[linha][coluna] == 'A')
             {
-                DrawRectangle(x, y, 40, 40, RED);
+                DrawRectangle(x, y, 32, 32, RED);
             }
             else if (jogo->mapa[linha][coluna] == 'E')
             {
-                DrawCircleLines(x + 20, y + 20, 15, PURPLE);
+                DrawCircleLines(x + 16, y + 16, 12, PURPLE);
             }
         }
     }

@@ -4,13 +4,13 @@
 void iniciar_jogador(Jogador * jogador, Jogo *jogo)
 
 {
-    jogador->posicao_personagem.x = jogo->JogadorColuna * 40;
-    jogador->posicao_personagem.y = jogo->JogadorLinha * 40;
-    jogador -> cor =BLUE; //define a cor azul
+    jogador->posicao_personagem.x = jogo->JogadorColuna * 32;
+    jogador->posicao_personagem.y = jogo->JogadorLinha * 32;
+    jogador -> cor =BLUE;
     jogador->ultimaColuna = jogo->JogadorColuna;
     jogador->energia = ENERGIA;
 jogador->ultimaLinha = jogo->JogadorLinha;
-    
+
     }
   void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 {
@@ -28,8 +28,8 @@ else if (IsKeyDown(KEY_S))
 else if (IsKeyDown(KEY_W))
     verticalY -= velocidade;
 
-    int coluna = (int)(horizontalX + 20) / 40;
-    int linha = (int)(verticalY + 20) / 40;
+    int coluna = (int)(horizontalX + 16) / 32;
+    int linha = (int)(verticalY + 16) / 32;
 
     if (linha >= 0 && linha < 10 &&
     coluna >= 0 && coluna < 18 &&
@@ -47,15 +47,15 @@ else if (IsKeyDown(KEY_W))
         jogador->ultimaLinha = linha;
     }
 }
-    
+
 }
     void desenhar_jogador(Jogador *jogador)
 {
     DrawRectangle(
         (int)jogador->posicao_personagem.x,
         (int)jogador->posicao_personagem.y,
-        40,
-        40,
+        32,
+        32,
         BLUE
     );
 }
