@@ -19,15 +19,22 @@ jogador->ultimaLinha = jogo->JogadorLinha;
     float horizontalX = jogador->posicao_personagem.x;
     float verticalY = jogador->posicao_personagem.y;
 
-   if (IsKeyDown(KEY_D))
+  if (IsKeyDown(KEY_D))
+{
     horizontalX += velocidade;
+}
 else if (IsKeyDown(KEY_A))
+{
     horizontalX -= velocidade;
+}
 else if (IsKeyDown(KEY_S))
+{
     verticalY += velocidade;
+}
 else if (IsKeyDown(KEY_W))
+{
     verticalY -= velocidade;
-
+}
     int coluna = (int)(horizontalX + 16) / 32;
     int linha = (int)(verticalY + 16) / 32;
 
