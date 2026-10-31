@@ -20,6 +20,24 @@ return 1;
 }
 
 while(!WindowShouldClose()) {
+    atualizar_jogador(&jogador, &j);
+    if (jogador.sair == 1)
+    {
+        break;
+    }
+    if (jogador.reiniciar == 1)
+    {
+       if (carregar_mapa("mapa1.txt", &j))
+        {
+            iniciar_jogador(&jogador, &j);
+        }
+        else
+        {
+          printf("Erro ao reiniciar o mapa!\n");
+          break;
+        }
+    }
+verificar_evento(&jogador, &j);
 BeginDrawing();
 ClearBackground(RAYWHITE);
 desenhar_mapa(&j);
