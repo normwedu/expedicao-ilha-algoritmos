@@ -13,6 +13,9 @@ typedef struct {
   int energia;
     int ultimaColuna;
     int ultimaLinha;
+int reiniciar;
+int sair;
+
 } Jogador; //finaliza e guarda as infos do personagem
 
 void iniciar_jogador(Jogador *jogador, Jogo *jogo);
