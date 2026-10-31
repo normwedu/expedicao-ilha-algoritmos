@@ -10,10 +10,13 @@ void iniciar_jogador(Jogador * jogador, Jogo *jogo)
     jogador->ultimaColuna = jogo->JogadorColuna;
     jogador->energia = ENERGIA;
 jogador->ultimaLinha = jogo->JogadorLinha;
+    jogador->reiniciar = 0;
+jogador->sair = 0;
 
     }
   void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 {
+    
     float velocidade = 200.0f * GetFrameTime();
 
     float horizontalX = jogador->posicao_personagem.x;
@@ -35,6 +38,16 @@ else if (IsKeyDown(KEY_W))
 {
     verticalY -= velocidade;
 }
+    if (IsKeyPressed(KEY_R))
+{
+    jogador->reiniciar = 1;
+}
+
+if (IsKeyPressed(KEY_Q))
+{
+    jogador->sair = 1;
+}
+    
     int coluna = (int)(horizontalX + 16) / 32;
     int linha = (int)(verticalY + 16) / 32;
 
