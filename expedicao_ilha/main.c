@@ -38,9 +38,14 @@ while(!WindowShouldClose()) {
         }
     }
 verificar_evento(&jogador, &j);
+
 BeginDrawing();
 ClearBackground(RAYWHITE);
+
 desenhar_mapa(&j);
+desenhar_eventos(&j);
+desenhar_jogador(&jogador);
+
 EndDrawing();
 }
 
