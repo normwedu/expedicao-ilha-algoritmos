@@ -16,11 +16,11 @@ jogador->sair = 0;
     }
 static int posicao_valida(float x, float y, Jogo *jogo)
 {
-    int coluna_esquerda = (int)x / 32;
-    int coluna_direita = (int)(x + 31) / 32;
+    int coluna_esquerda = (int)(x + 3) / 32;
+    int coluna_direita = (int)(x + 29) / 32;
 
-    int linha_superior = (int)y / 32;
-    int linha_inferior = (int)(y + 31) / 32;
+    int linha_superior = (int)(y + 3) / 32;
+    int linha_inferior = (int)(y + 29) / 32;
 
     if (x < 0 || y < 0 ||
         x + 32 > 576 || y + 32 > 320)
@@ -44,7 +44,7 @@ static int posicao_valida(float x, float y, Jogo *jogo)
 
   void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 {
-    
+
     float velocidade = 200.0f * GetFrameTime();
 
     float horizontalX = jogador->posicao_personagem.x;
