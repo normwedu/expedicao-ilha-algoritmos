@@ -14,6 +14,34 @@ jogador->ultimaLinha = jogo->JogadorLinha;
 jogador->sair = 0;
 
     }
+static int posicao_valida(float x, float y, Jogo *jogo)
+{
+    int coluna_esquerda = (int)x / 32;
+    int coluna_direita = (int)(x + 31) / 32;
+
+    int linha_superior = (int)y / 32;
+    int linha_inferior = (int)(y + 31) / 32;
+
+    if (x < 0 || y < 0 ||
+        x + 32 > 576 || y + 32 > 320)
+    {
+        return 0;
+    }
+
+    if (jogo->mapa[linha_superior][coluna_esquerda] == '#' ||
+        jogo->mapa[linha_superior][coluna_direita] == '#' ||
+        jogo->mapa[linha_inferior][coluna_esquerda] == '#' ||
+        jogo->mapa[linha_inferior][coluna_direita] == '#')
+    {
+        return 0;
+    }
+
+    return 1;
+}
+
+
+
+
   void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 {
     
@@ -47,25 +75,26 @@ if (IsKeyPressed(KEY_Q))
 {
     jogador->sair = 1;
 }
-    
-    int coluna = (int)(horizontalX + 16) / 32;
-    int linha = (int)(verticalY + 16) / 32;
-
-    if (linha >= 0 && linha < 10 &&
-    coluna >= 0 && coluna < 18 &&
-    jogo->mapa[linha][coluna] != '#')
+if (posicao_valida(horizontalX, jogador->posicao_personagem.y, jogo))
 {
     jogador->posicao_personagem.x = horizontalX;
+}
+
+if (posicao_valida(jogador->posicao_personagem.x, verticalY, jogo))
+{
     jogador->posicao_personagem.y = verticalY;
+}
 
-    if (coluna != jogador->ultimaColuna ||
-        linha != jogador->ultimaLinha)
-    {
-      jogador->energia -= 1;
+int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
+int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
 
-        jogador->ultimaColuna = coluna;
-        jogador->ultimaLinha = linha;
-    }
+if (coluna != jogador->ultimaColuna ||
+    linha != jogador->ultimaLinha)
+{
+    jogador->energia -= 1;
+
+    jogador->ultimaColuna = coluna;
+    jogador->ultimaLinha = linha;
 }
 
 }
