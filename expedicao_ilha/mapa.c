@@ -36,7 +36,7 @@ return 1;
 }
 
 void desenhar_mapa(Jogo *j) {
-    int l, c;
+int l, c;
 
 for (l = 0; l < 10; l++) {
 for (c = 0; c < 18; c++) {

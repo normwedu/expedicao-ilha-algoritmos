@@ -16,11 +16,11 @@ jogador->sair = 0;
     }
 static int posicao_valida(float x, float y, Jogo *jogo)
 {
-    int coluna_esquerda = (int)(x + 3) / 32;
-    int coluna_direita = (int)(x + 29) / 32;
+    int coluna_esquerda = (int)(x + 6) / 32;
+    int coluna_direita = (int)(x + 26) / 32;
 
-    int linha_superior = (int)(y + 3) / 32;
-    int linha_inferior = (int)(y + 29) / 32;
+    int linha_superior = (int)(y + 6) / 32;
+    int linha_inferior = (int)(y + 26) / 32;
 
     if (x < 0 || y < 0 ||
         x + 32 > 576 || y + 32 > 320)

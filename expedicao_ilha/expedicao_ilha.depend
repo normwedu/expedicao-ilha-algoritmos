@@ -3,11 +3,11 @@
 	"eventos.h"
 	"raylib.h"
 
-1792628784 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.c
+1793995658 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.c
 	"jogador.h"
 	"jogo.h"
 
-1792675917 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/main.c
+1793564490 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/main.c
 	"jogo.h"
 	"jogador.h"
 	"eventos.h"
@@ -16,7 +16,7 @@
 
 1792629437 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogo.h
 
-1792676006 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/mapa.c
+1793998372 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/mapa.c
 	<stdio.h>
 	"jogo.h"
 	<raylib.h>
@@ -25,7 +25,7 @@
 	"jogo.h"
 	"jogador.h"
 
-1792621116 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.h
+1793563228 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.h
 	"raylib.h"
 	"jogo.h"
 
