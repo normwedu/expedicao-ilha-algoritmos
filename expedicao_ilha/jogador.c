@@ -1,5 +1,6 @@
 #include "jogador.h"
 #include "jogo.h"
+#include <stdio.h>
 
 void iniciar_jogador(Jogador * jogador, Jogo *jogo)
 
@@ -69,6 +70,7 @@ else if (IsKeyDown(KEY_W))
     if (IsKeyPressed(KEY_R))
 {
     jogador->reiniciar = 1;
+    printf("Reiniciando.\n");
 }
 
 if (IsKeyPressed(KEY_Q))
