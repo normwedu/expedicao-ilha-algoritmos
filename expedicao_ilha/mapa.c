@@ -2,15 +2,13 @@
 #include "jogo.h"
 #include <raylib.h>
 
-int carregar_mapa(const char *nome_arquivo, Jogo *j) {
+int carregar_mapa(const char *carregaMapa, Jogo *j) {
 
-FILE *arquivo = fopen(nome_arquivo, "r");
-
+FILE *arquivo = fopen(carregaMapa, "r");
 if (arquivo == NULL) {
 printf("Erro ao abrir o arquivo. Encerrando...\n ");
 return 0;
 } else {
-
 int l, c;
 j->cristais = 0;
 
