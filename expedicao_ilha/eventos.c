@@ -49,7 +49,15 @@ void desenhar_eventos(Jogo *jogo)
 
             if (jogo->mapa[linha][coluna] == 'C')
             {
-                DrawCircle(x + 16, y + 16, 8, GOLD);
+               DrawRing(
+    (Vector2){x + 16, y + 16},
+    10,
+    14,
+    0,
+    360,
+    32,
+    PURPLE
+);
             }
             else if (jogo->mapa[linha][coluna] == 'R')
             {
