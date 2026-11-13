@@ -48,16 +48,7 @@ void desenhar_eventos(Jogo *jogo)
             int y = linha * 32;
 
             if (jogo->mapa[linha][coluna] == 'C')
-            {
-               DrawRing(
-    (Vector2){x + 16, y + 16},
-    10,
-    14,
-    0,
-    360,
-    32,
-    PURPLE
-);
+            {                DrawCircle(x + 16, y + 16, 8, GOLD);
             }
             else if (jogo->mapa[linha][coluna] == 'R')
             {
@@ -68,8 +59,14 @@ void desenhar_eventos(Jogo *jogo)
                 DrawRectangle(x, y, 32, 32, RED);
             }
             else if (jogo->mapa[linha][coluna] == 'E')
-            {
-                DrawCircleLines(x + 16, y + 16, 12, PURPLE);
+{DrawRing(
+    (Vector2){x + 16, y + 16},
+    10,
+    14,
+    0,
+    360,
+    32,
+    PURPLE;
             }
         }
     }
