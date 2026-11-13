@@ -60,14 +60,6 @@ void desenhar_eventos(Jogo *jogo)
             }
             else if (jogo->mapa[linha][coluna] == 'E')
 {
-    DrawRing(
-    (Vector2){x + 16, y + 16},
-    10,
-    14,
-    0,
-    360,
-    32,
-    PURPLE);
-            }
-       return 0; }
-    }
+     DrawCircleLines(x + 16, y + 16, 32, PURPLE);
+}
+            
