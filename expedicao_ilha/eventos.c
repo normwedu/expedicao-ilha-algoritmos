@@ -66,7 +66,7 @@ void desenhar_eventos(Jogo *jogo)
     0,
     360,
     32,
-    PURPLE)
+    PURPLE;)
             
         }
     }
