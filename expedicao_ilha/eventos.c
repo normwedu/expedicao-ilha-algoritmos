@@ -59,7 +59,8 @@ void desenhar_eventos(Jogo *jogo)
                 DrawRectangle(x, y, 32, 32, RED);
             }
             else if (jogo->mapa[linha][coluna] == 'E')
-{DrawRing(
+{
+    DrawRing(
     (Vector2){x + 16, y + 16},
     10,
     14,
@@ -67,7 +68,6 @@ void desenhar_eventos(Jogo *jogo)
     360,
     32,
     PURPLE);
-            
-        }
-    
-
+            }
+       return 0; }
+    }
