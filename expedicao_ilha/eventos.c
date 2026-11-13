@@ -63,4 +63,6 @@ void desenhar_eventos(Jogo *jogo)
      DrawCircleLines(x + 16, y + 16, 32, PURPLE);
 }
         
-            
+}
+}
+} 
