@@ -70,6 +70,5 @@ void desenhar_eventos(Jogo *jogo)
             
         }
     }
-return 0;
-    }
+
 
