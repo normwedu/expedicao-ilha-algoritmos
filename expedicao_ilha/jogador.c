@@ -19,16 +19,17 @@ jogador->sair = 0;
 
 
 
+
 static int posicao_valida(float x, float y, Jogo *jogo)
 {
-    int coluna_esquerda = (int)x / 32;
-    int coluna_direita = (int)(x + 31) / 32;
+    int coluna_esquerda = (int)(x + 6) / 32;
+    int coluna_direita = (int)(x + 26) / 32;
 
-    int linha_superior = (int)y / 32;
-    int linha_inferior = (int)(y + 31) / 32;
+    int linha_superior = (int)(y + 6) / 32;
+    int linha_inferior = (int)(y + 26) / 32;
 
-    if (x < 0 || y < 0 ||
-        x + 32 > 576 || y + 32 > 320)
+    if (x + 6 < 0 || y + 6 < 0 ||
+        x + 26 >= 576 || y + 26 >= 320)
     {
         return 0;
     }
@@ -43,6 +44,7 @@ static int posicao_valida(float x, float y, Jogo *jogo)
 
     return 1;
 }
+
 
 
   void atualizar_jogador(Jogador *jogador, Jogo *jogo)
