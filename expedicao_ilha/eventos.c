@@ -60,7 +60,7 @@ void desenhar_eventos(Jogo *jogo)
             }
             else if (jogo->mapa[linha][coluna] == 'E')
 {
-     DrawCircleLines(x + 16, y + 16, 32, PURPLE);
+     DrawCircleLines(x + 32, y + 32, 16, PURPLE);
 }
         
 }
