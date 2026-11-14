@@ -48,62 +48,61 @@ static int posicao_valida(float x, float y, Jogo *jogo)
 
 
   void atualizar_jogador(Jogador *jogador, Jogo *jogo)
-{
 
+{
     float velocidade = 200.0f * GetFrameTime();
     float horizontalX = jogador->posicao_personagem.x;
     float verticalY = jogador->posicao_personagem.y;
 
-  if (IsKeyDown(KEY_D))
-{
-    horizontalX += velocidade;
-}
-else if (IsKeyDown(KEY_A))
-{
-    horizontalX -= velocidade;
-}
-else if (IsKeyDown(KEY_S))
-{
-    verticalY += velocidade;
-}
-else if (IsKeyDown(KEY_W))
-{
-    verticalY -= velocidade;
-}
+    if (IsKeyDown(KEY_D))
+        horizontalX += velocidade;
+    else if (IsKeyDown(KEY_A))
+        horizontalX -= velocidade;
+    else if (IsKeyDown(KEY_S))
+        verticalY += velocidade;
+    else if (IsKeyDown(KEY_W))
+        verticalY -= velocidade;
 
     if (IsKeyPressed(KEY_R))
-{
-    jogador->reiniciar = 1;
-    printf("Reiniciando.\n");
+    {
+        jogador->reiniciar = 1;
+        printf("Reiniciando.\n");
+    }
+
+    if (IsKeyPressed(KEY_Q))
+    {
+        jogador->sair = 1;
+    }
+
+    float distanciaX = horizontalX - jogador->posicao_personagem.x;
+    float distanciaY = verticalY - jogador->posicao_personagem.y;
+
+    int passos = (int)(velocidade / 2.0f) + 1;
+
+    for (int i = 0; i < passos; i++)
+    {
+        float novoX = jogador->posicao_personagem.x + distanciaX / passos;
+        float novoY = jogador->posicao_personagem.y + distanciaY / passos;
+
+        if (posicao_valida(novoX, jogador->posicao_personagem.y, jogo))
+            jogador->posicao_personagem.x = novoX;
+
+        if (posicao_valida(jogador->posicao_personagem.x, novoY, jogo))
+            jogador->posicao_personagem.y = novoY;
+    }
+
+    int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
+    int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
+
+    if (coluna != jogador->ultimaColuna ||
+        linha != jogador->ultimaLinha)
+    {
+        jogador->energia -= 1;
+        jogador->ultimaColuna = coluna;
+        jogador->ultimaLinha = linha;
+    }
 }
 
-if (IsKeyPressed(KEY_Q))
-{
-    jogador->sair = 1;
-}
-
-if (posicao_valida(horizontalX, jogador->posicao_personagem.y, jogo))
-
-{
-    jogador->posicao_personagem.x = horizontalX;
-}
-
-if (posicao_valida(jogador->posicao_personagem.x, verticalY, jogo))
-{
-    jogador->posicao_personagem.y = verticalY;
-}
-int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
-int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
-
-if (coluna != jogador->ultimaColuna ||
-    linha != jogador->ultimaLinha)
-{
-    jogador->energia -= 1;
-
-    jogador->ultimaColuna = coluna;
-    jogador->ultimaLinha = linha;
-
-}}
     void desenhar_jogador(Jogador *jogador)
 
 {    DrawRectangle(
