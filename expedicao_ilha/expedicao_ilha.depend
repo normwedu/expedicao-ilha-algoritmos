@@ -1,9 +1,9 @@
 # depslib dependency file v1.0
-1794487578 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/eventos.c
+1794961520 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/eventos.c
 	"eventos.h"
 	"raylib.h"
 
-1794489078 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.c
+1794490700 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.c
 	"jogador.h"
 	"jogo.h"
 	<raylib.h>
@@ -16,9 +16,9 @@
 	<raylib.h>
 	<stdio.h>
 
-1794488417 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogo.h
+1794961975 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogo.h
 
-1794487719 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/mapa.c
+1794960989 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/mapa.c
 	<stdio.h>
 	"jogo.h"
 	<raylib.h>

@@ -11,14 +11,16 @@ return 0;
 } else {
 int l, c;
 j->cristais = 0;
+fscanf(arquivo, "%d %d %d %d", &j->linhas, &j->colunas, &j->energia, &j->MetaCristais);
 
-for(l = 0; l < 10; l++) {
-for(c = 0; c < 18; c++) {
+for(l = 0; l < j->linhas; l++) {
+for(c = 0; c < j->colunas; c++) {
 fscanf(arquivo, " %c", &j->mapa[l][c]);
 
 if (j->mapa[l][c] == 'P') {
 j->JogadorLinha = l;
 j->JogadorColuna = c;
+j->mapa[l][c] = '.';
 }
 
 if (j->mapa[l][c] == 'C') {
@@ -36,8 +38,8 @@ return 1;
 void desenhar_mapa(Jogo *j) {
 int l, c;
 
-for (l = 0; l < 10; l++) {
-for (c = 0; c < 18; c++) {
+for (l = 0; l < j->linhas; l++) {
+for (c = 0; c < j->colunas; c++) {
 int x = c * 32;
 int y = l * 32;
 

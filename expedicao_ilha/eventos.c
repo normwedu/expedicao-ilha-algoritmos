@@ -1,4 +1,3 @@
-
 #include "eventos.h"
 #include "raylib.h"
 
@@ -58,11 +57,14 @@ void desenhar_eventos(Jogo *jogo)
             {
                 DrawRectangle(x, y, 32, 32, RED);
             }
-            else if (jogo->mapa[linha][coluna] == 'E')
+        else if (jogo->mapa[linha][coluna] == 'E')
 {
-     DrawCircleLines(x + 16, y + 16, 32, PURPLE);
+    DrawCircleLines(x + 16, y + 16, 16, PURPLE);
+    DrawCircleLines(x + 16, y + 16, 15, PURPLE);
+    DrawCircleLines(x + 16, y + 16, 14, PURPLE);
+    DrawCircleLines(x + 16, y + 16, 13, PURPLE);
 }
-        
+
 }
 }
-} 
+}
