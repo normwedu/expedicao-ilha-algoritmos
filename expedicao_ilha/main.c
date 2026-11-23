@@ -4,51 +4,56 @@
 #include <raylib.h>
 #include <stdio.h>
 
-int main () {
-Jogo j;
-Jogador jogador;
+int main ()
+{
+    Jogo j;
+    Jogador jogador;
 
-InitWindow(576, 320, "Expedição na Ilha dos Algoritmos");
-SetTargetFPS(30);
+    InitWindow(576, 320, "Expedição na Ilha dos Algoritmos");
+    SetTargetFPS(30);
 
-if (carregar_mapa("mapa1.txt", &j)) {
-iniciar_jogador(&jogador, &j);
-} else {
-CloseWindow();
-printf("Mapa com falha! Encerrando...\n");
-return 1;
-}
-
-while(!WindowShouldClose()) {
-    atualizar_jogador(&jogador, &j);
-    if (jogador.sair == 1)
+    if (carregar_mapa("mapa1.txt", &j))
     {
-        break;
+        iniciar_jogador(&jogador, &j);
     }
-    if (jogador.reiniciar == 1)
+    else
     {
-       if (carregar_mapa("mapa1.txt", &j))
-        {
-            iniciar_jogador(&jogador, &j);
-        }
-        else
-        {
-          printf("Erro ao reiniciar o mapa!\n");
-          break;
-        }
+        CloseWindow();
+        printf("Mapa com falha! Encerrando...\n");
+        return 1;
     }
-verificar_evento(&jogador, &j);
 
-BeginDrawing();
-ClearBackground(RAYWHITE);
+    while(!WindowShouldClose())
+    {
+        atualizar_jogador(&jogador, &j);
+        if (jogador.sair == 1)
+        {
+            break;
+        }
+        if (jogador.reiniciar == 1)
+        {
+            if (carregar_mapa("mapa1.txt", &j))
+            {
+                iniciar_jogador(&jogador, &j);
+            }
+            else
+            {
+                printf("Erro ao reiniciar o mapa!\n");
+                break;
+            }
+        }
+        verificar_evento(&jogador, &j);
 
-desenhar_mapa(&j);
-desenhar_eventos(&j);
-desenhar_jogador(&jogador);
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
 
-EndDrawing();
-}
+        desenhar_mapa(&j);
+        desenhar_eventos(&j);
+        desenhar_jogador(&jogador);
 
-CloseWindow();
-return 0;
+        EndDrawing();
+    }
+
+    CloseWindow();
+    return 0;
 }

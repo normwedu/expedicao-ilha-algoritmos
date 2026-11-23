@@ -7,7 +7,7 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
     int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
     int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
     if (linha < 0 || linha >= 10 ||
-        coluna < 0 || coluna >= 18)
+            coluna < 0 || coluna >= 18)
     {
         return;
     }
@@ -47,7 +47,8 @@ void desenhar_eventos(Jogo *jogo)
             int y = linha * 32;
 
             if (jogo->mapa[linha][coluna] == 'C')
-            {                DrawCircle(x + 16, y + 16, 8, GOLD);
+            {
+                DrawCircle(x + 16, y + 16, 8, GOLD);
             }
             else if (jogo->mapa[linha][coluna] == 'R')
             {
@@ -57,14 +58,14 @@ void desenhar_eventos(Jogo *jogo)
             {
                 DrawRectangle(x, y, 32, 32, RED);
             }
-        else if (jogo->mapa[linha][coluna] == 'E')
-{
-    DrawCircleLines(x + 16, y + 16, 16, PURPLE);
-    DrawCircleLines(x + 16, y + 16, 15, PURPLE);
-    DrawCircleLines(x + 16, y + 16, 14, PURPLE);
-    DrawCircleLines(x + 16, y + 16, 13, PURPLE);
-}
+            else if (jogo->mapa[linha][coluna] == 'E')
+            {
+                DrawCircleLines(x + 16, y + 16, 16, PURPLE);
+                DrawCircleLines(x + 16, y + 16, 15, PURPLE);
+                DrawCircleLines(x + 16, y + 16, 14, PURPLE);
+                DrawCircleLines(x + 16, y + 16, 13, PURPLE);
+            }
 
-}
-}
+        }
+    }
 }

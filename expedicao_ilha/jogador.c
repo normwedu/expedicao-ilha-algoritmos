@@ -11,11 +11,11 @@ void iniciar_jogador(Jogador * jogador, Jogo *jogo)
     jogador -> cor =BLUE;
     jogador->ultimaColuna = jogo->JogadorColuna;
     jogador->energia = ENERGIA;
-jogador->ultimaLinha = jogo->JogadorLinha;
+    jogador->ultimaLinha = jogo->JogadorLinha;
     jogador->reiniciar = 0;
-jogador->sair = 0;
+    jogador->sair = 0;
 
-    }
+}
 
 
 
@@ -29,15 +29,15 @@ static int posicao_valida(float x, float y, Jogo *jogo)
     int linha_inferior = (int)(y + 29) / 32;
 
     if (x < 0 || y < 0 ||
-        x + 32 > 576 || y + 32 > 320)
+            x + 32 > 576 || y + 32 > 320)
     {
         return 0;
     }
 
     if (jogo->mapa[linha_superior][coluna_esquerda] == '#' ||
-        jogo->mapa[linha_superior][coluna_direita] == '#' ||
-        jogo->mapa[linha_inferior][coluna_esquerda] == '#' ||
-        jogo->mapa[linha_inferior][coluna_direita] == '#')
+            jogo->mapa[linha_superior][coluna_direita] == '#' ||
+            jogo->mapa[linha_inferior][coluna_esquerda] == '#' ||
+            jogo->mapa[linha_inferior][coluna_direita] == '#')
     {
         return 0;
     }
@@ -48,7 +48,7 @@ static int posicao_valida(float x, float y, Jogo *jogo)
 
 
 
- 
+
 void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 {
     float velocidade = 200.0f * GetFrameTime();
@@ -83,7 +83,7 @@ void atualizar_jogador(Jogador *jogador, Jogo *jogo)
     int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
 
     if (coluna != jogador->ultimaColuna ||
-        linha != jogador->ultimaLinha)
+            linha != jogador->ultimaLinha)
     {
         jogador->energia -= 1;
         jogador->ultimaColuna = coluna;
@@ -92,9 +92,10 @@ void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 }
 
 
-    void desenhar_jogador(Jogador *jogador)
+void desenhar_jogador(Jogador *jogador)
 
-{    DrawRectangle(
+{
+    DrawRectangle(
         (int)jogador->posicao_personagem.x,
         (int)jogador->posicao_personagem.y,
         32,
