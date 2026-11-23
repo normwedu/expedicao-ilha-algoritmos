@@ -12,6 +12,7 @@ int JogadorColuna;
 int cristais;
 int MetaCristais;
 int energia;
+int sair;
 }Jogo;
 
 int carregar_mapa(const char *carregaMapa, Jogo *j);
