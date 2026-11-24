@@ -14,8 +14,8 @@
 void iniciar_jogador(Jogador * jogador, Jogo *jogo)
 
 {
-    jogador->posicao_personagem.x = jogo->JogadorColuna * 32;
-    jogador->posicao_personagem.y = jogo->JogadorLinha * 32;
+    jogador->posicao_personagem.x = jogo->JogadorColuna * TAMANHO;
+    jogador->posicao_personagem.y = jogo->JogadorLinha * TAMANHO;
     jogador -> cor =BLUE;
     jogador->ultimaColuna = jogo->JogadorColuna;
     jogador->energia = ENERGIA;
@@ -33,10 +33,10 @@ static int posicao_valida(float x, float y, Jogo *jogo)
 
     int linha_superior = (int)(y + MARGEM) / TAMANHO;
     int linha_inferior = (int)( y + TAMANHO - MARGEM - 1) / TAMANHO;
-    
+
     if (x < 0 || y < 0 ||
-     x + TAMANHO > jogo -> colunas * TAMANHO||
-        y + TAMANHO > jogo -> linhas * TAMANHO)
+            x + TAMANHO > jogo -> colunas * TAMANHO||
+            y + TAMANHO > jogo -> linhas * TAMANHO)
     {
         return 0;
     }
@@ -115,19 +115,14 @@ void atualizar_jogador(Jogador *jogador, Jogo *jogo)
     float velocidade = 200.0f * GetFrameTime();
 
     if (IsKeyDown(KEY_D))
-
         mover_jogador(jogador, jogo, velocidade, 0);
-        
     else if (IsKeyDown(KEY_A))
-        
         mover_jogador(jogador, jogo, -velocidade, 0);
-        
     else if (IsKeyDown(KEY_S))
         mover_jogador(jogador, jogo, 0, velocidade);
-        
     else if (IsKeyDown(KEY_W))
         mover_jogador(jogador, jogo, 0, -velocidade);
-    
+
     if (IsKeyPressed(KEY_R))
     {
         jogador->reiniciar = 1;
@@ -136,7 +131,7 @@ void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 
     if (IsKeyPressed(KEY_Q))
         jogador->sair = 1;
-    
+
     int coluna = (int)(jogador->posicao_personagem.x + 16) / TAMANHO;
     int linha = (int)(jogador->posicao_personagem.y + 16) / TAMANHO;
 
@@ -156,9 +151,8 @@ void desenhar_jogador(Jogador *jogador)
     DrawRectangle(
         (int)jogador->posicao_personagem.x,
         (int)jogador->posicao_personagem.y,
-        32,
-        32,
+        TAMANHO,
+        TAMANHO,
         BLUE
     );
 }
-
