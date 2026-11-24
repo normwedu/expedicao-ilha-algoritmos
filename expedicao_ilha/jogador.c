@@ -7,8 +7,8 @@
 
 
 #define TAMANHO 32 // o tamanho é tanto do personagem quanto dos quadradinhos do mapa
-#define MARGEM 4
-#define DISTANCIA_ALINHAMENTO 14 //é pra supostamente ajudar a não grudarmos nas quinas
+#define MARGEM 0
+#define DISTANCIA_ALINHAMENTO 16 //é pra supostamente ajudar a não grudarmos nas quinas
 
 
 void iniciar_jogador(Jogador * jogador, Jogo *jogo)
