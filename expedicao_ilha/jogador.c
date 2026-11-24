@@ -77,14 +77,33 @@ static void mover_jogador(Jogador *jogador, Jogo *jogo, float deslocamentoX, flo
     if (distancia_andada < passo_total)
     {
         float resto = passo_total - distancia_andada;
+        float base, alvo, menor_diferenca, diferenca;
+        int i;
 
         if (direcaoX != 0)
         {
-            float diferenca = roundf(verticalY / TAMANHO) * TAMANHO - verticalY;
 
-            if (fabsf(diferenca) <= DISTANCIA_ALINHAMENTO)
+            base = floorf(verticalY / TAMANHO) * TAMANHO;
+            alvo = verticalY;
+            menor_diferenca = DISTANCIA_ALINHAMENTO + 1;
+
+            for (i = 0; i < 2; i++)
             {
-                float novoY = verticalY + copysignf(fminf(fabsf(diferenca), resto), diferenca);
+                float candidato = base + i * TAMANHO;
+                diferenca = fabsf(candidato - verticalY);
+
+                if (diferenca <= DISTANCIA_ALINHAMENTO && diferenca < menor_diferenca &&
+                        posicao_valida(horizontalX, candidato, jogo) &&
+                        posicao_valida(horizontalX + direcaoX, candidato, jogo))
+                {
+                    menor_diferenca = diferenca;
+                    alvo = candidato;
+                }
+            }
+
+            if (alvo != verticalY)
+            {
+                float novoY = verticalY + copysignf(fminf(menor_diferenca, resto), alvo - verticalY);
 
                 if (posicao_valida(horizontalX, novoY, jogo))
                     verticalY = novoY;
@@ -92,11 +111,27 @@ static void mover_jogador(Jogador *jogador, Jogo *jogo, float deslocamentoX, flo
         }
         else
         {
-            float diferenca = roundf(horizontalX / TAMANHO) * TAMANHO - horizontalX;
+            base = floorf(horizontalX / TAMANHO) * TAMANHO;
+            alvo = horizontalX;
+            menor_diferenca = DISTANCIA_ALINHAMENTO + 1;
 
-            if (fabsf(diferenca) <= DISTANCIA_ALINHAMENTO)
+            for (i = 0; i < 2; i++)
             {
-                float novoX = horizontalX + copysignf(fminf(fabsf(diferenca), resto), diferenca);
+                float candidato = base + i * TAMANHO;
+                diferenca = fabsf(candidato - horizontalX);
+
+                if (diferenca <= DISTANCIA_ALINHAMENTO && diferenca < menor_diferenca &&
+                        posicao_valida(candidato, verticalY, jogo) &&
+                        posicao_valida(candidato, verticalY + direcaoY, jogo))
+                {
+                    menor_diferenca = diferenca;
+                    alvo = candidato;
+                }
+            }
+
+            if (alvo != horizontalX)
+            {
+                float novoX = horizontalX + copysignf(fminf(menor_diferenca, resto), alvo - horizontalX);
 
                 if (posicao_valida(novoX, verticalY, jogo))
                     horizontalX = novoX;
@@ -107,8 +142,6 @@ static void mover_jogador(Jogador *jogador, Jogo *jogo, float deslocamentoX, flo
     jogador->posicao_personagem.x = horizontalX;
     jogador->posicao_personagem.y = verticalY;
 }
-
-
 
 void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 {
