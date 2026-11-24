@@ -2,6 +2,14 @@
 #include "jogo.h"
 #include <raylib.h>
 #include <stdio.h>
+#include <math.h>
+
+
+
+#define TAMANHO 32 // o tamanho é tanto do personagem quanto dos quadradinhos do mapa
+#define MARGEM 4
+#define DISTANCIA_ALINHAMENTO 14 //é pra supostamente ajudar a não grudarmos nas quinas
+
 
 void iniciar_jogador(Jogador * jogador, Jogo *jogo)
 
@@ -11,33 +19,32 @@ void iniciar_jogador(Jogador * jogador, Jogo *jogo)
     jogador -> cor =BLUE;
     jogador->ultimaColuna = jogo->JogadorColuna;
     jogador->energia = ENERGIA;
-jogador->ultimaLinha = jogo->JogadorLinha;
+    jogador->ultimaLinha = jogo->JogadorLinha;
     jogador->reiniciar = 0;
-jogador->sair = 0;
+    jogador->sair = 0;
 
-    }
-
-
+}
 
 
 static int posicao_valida(float x, float y, Jogo *jogo)
 {
-    int coluna_esquerda = (int)(x + 2) / 32;
-    int coluna_direita = (int)(x + 29) / 32;
+    int coluna_esquerda = (int)(x + MARGEM) / TAMANHO;
+    int coluna_direita = (int)(x + TAMANHO - MARGEM - 1) / TAMANHO;
 
-    int linha_superior = (int)(y + 2) / 32;
-    int linha_inferior = (int)(y + 29) / 32;
-
+    int linha_superior = (int)(y + MARGEM) / TAMANHO;
+    int linha_inferior = (int)( y + TAMANHO - MARGEM - 1) / TAMANHO;
+    
     if (x < 0 || y < 0 ||
-        x + 32 > 576 || y + 32 > 320)
+     x + TAMANHO > jogo -> colunas * TAMANHO||
+        y + TAMANHO > jogo -> linhas * TAMANHO)
     {
         return 0;
     }
 
     if (jogo->mapa[linha_superior][coluna_esquerda] == '#' ||
-        jogo->mapa[linha_superior][coluna_direita] == '#' ||
-        jogo->mapa[linha_inferior][coluna_esquerda] == '#' ||
-        jogo->mapa[linha_inferior][coluna_direita] == '#')
+            jogo->mapa[linha_superior][coluna_direita] == '#' ||
+            jogo->mapa[linha_inferior][coluna_esquerda] == '#' ||
+            jogo->mapa[linha_inferior][coluna_direita] == '#')
     {
         return 0;
     }
@@ -46,24 +53,81 @@ static int posicao_valida(float x, float y, Jogo *jogo)
 }
 
 
+static void mover_jogador(Jogador *jogador, Jogo *jogo, float deslocamentoX, float deslocamentoY)
+{
+    float passo_total = fabsf(deslocamentoX) + fabsf(deslocamentoY);
+    float direcaoX = (deslocamentoX > 0) - (deslocamentoX < 0);
+    float direcaoY = (deslocamentoY > 0) - (deslocamentoY < 0);
+    float horizontalX = jogador->posicao_personagem.x;
+    float verticalY = jogador->posicao_personagem.y;
+    float distancia_andada = 0;
+
+    while (distancia_andada < passo_total)
+    {
+        float passo = fminf(1.0f, passo_total - distancia_andada);
+
+        if (!posicao_valida(horizontalX + direcaoX * passo, verticalY + direcaoY * passo, jogo))
+            break;
+
+        horizontalX += direcaoX * passo;
+        verticalY += direcaoY * passo;
+        distancia_andada += passo;
+    }
+
+    if (distancia_andada < passo_total)
+    {
+        float resto = passo_total - distancia_andada;
+
+        if (direcaoX != 0)
+        {
+            float diferenca = roundf(verticalY / TAMANHO) * TAMANHO - verticalY;
+
+            if (fabsf(diferenca) <= DISTANCIA_ALINHAMENTO)
+            {
+                float novoY = verticalY + copysignf(fminf(fabsf(diferenca), resto), diferenca);
+
+                if (posicao_valida(horizontalX, novoY, jogo))
+                    verticalY = novoY;
+            }
+        }
+        else
+        {
+            float diferenca = roundf(horizontalX / TAMANHO) * TAMANHO - horizontalX;
+
+            if (fabsf(diferenca) <= DISTANCIA_ALINHAMENTO)
+            {
+                float novoX = horizontalX + copysignf(fminf(fabsf(diferenca), resto), diferenca);
+
+                if (posicao_valida(novoX, verticalY, jogo))
+                    horizontalX = novoX;
+            }
+        }
+    }
+
+    jogador->posicao_personagem.x = horizontalX;
+    jogador->posicao_personagem.y = verticalY;
+}
 
 
- 
+
 void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 {
     float velocidade = 200.0f * GetFrameTime();
-    float horizontalX = jogador->posicao_personagem.x;
-    float verticalY = jogador->posicao_personagem.y;
 
     if (IsKeyDown(KEY_D))
-        horizontalX += velocidade;
-    else if (IsKeyDown(KEY_A))
-        horizontalX -= velocidade;
-    else if (IsKeyDown(KEY_S))
-        verticalY += velocidade;
-    else if (IsKeyDown(KEY_W))
-        verticalY -= velocidade;
 
+        mover_jogador(jogador, jogo, velocidade, 0);
+        
+    else if (IsKeyDown(KEY_A))
+        
+        mover_jogador(jogador, jogo, -velocidade, 0);
+        
+    else if (IsKeyDown(KEY_S))
+        mover_jogador(jogador, jogo, 0, velocidade);
+        
+    else if (IsKeyDown(KEY_W))
+        mover_jogador(jogador, jogo, 0, -velocidade);
+    
     if (IsKeyPressed(KEY_R))
     {
         jogador->reiniciar = 1;
@@ -72,18 +136,12 @@ void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 
     if (IsKeyPressed(KEY_Q))
         jogador->sair = 1;
-
-    if (posicao_valida(horizontalX, jogador->posicao_personagem.y, jogo))
-        jogador->posicao_personagem.x = horizontalX;
-
-    if (posicao_valida(jogador->posicao_personagem.x, verticalY, jogo))
-        jogador->posicao_personagem.y = verticalY;
-
-    int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
-    int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
+    
+    int coluna = (int)(jogador->posicao_personagem.x + 16) / TAMANHO;
+    int linha = (int)(jogador->posicao_personagem.y + 16) / TAMANHO;
 
     if (coluna != jogador->ultimaColuna ||
-        linha != jogador->ultimaLinha)
+            linha != jogador->ultimaLinha)
     {
         jogador->energia -= 1;
         jogador->ultimaColuna = coluna;
@@ -92,9 +150,10 @@ void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 }
 
 
-    void desenhar_jogador(Jogador *jogador)
+void desenhar_jogador(Jogador *jogador)
 
-{    DrawRectangle(
+{
+    DrawRectangle(
         (int)jogador->posicao_personagem.x,
         (int)jogador->posicao_personagem.y,
         32,
