@@ -102,6 +102,20 @@ static void mover_jogador(Jogador *jogador, Jogo *jogo, float direcaoX, float di
                     posicao_valida(alinhado, verticalY + direcaoY, jogo))
                 horizontalX += copysignf(fminf(fabsf(diferenca), resto), diferenca);
         }
+            if (horizontalX == jogador->posicao_personagem.x && verticalY == jogador->posicao_personagem.y)
+    {
+        float proximoX = horizontalX + direcaoX;
+        float proximoY = verticalY + direcaoY;
+
+        if (proximoX < 0 || proximoY < 0 ||
+                proximoX + TAMANHO > jogo->colunas * TAMANHO ||
+                proximoY + TAMANHO > jogo->linhas * TAMANHO)
+            jogo->mensagem = "Limite do mapa!";
+        else
+            jogo->mensagem = "Caminho bloqueado por uma parede!";
+
+        jogo->tempoMensagem = 1.5f;
+    }
     }
     jogador->posicao_personagem.x = horizontalX;
     jogador->posicao_personagem.y = verticalY;
