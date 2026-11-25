@@ -104,10 +104,12 @@ void desenhar_eventos(Jogo *jogo)
                     {
                         DrawRectangle(x + qj * 8, y + qi * 8, 8, 8,
                                       ((qi + qj) % 2 == 0) ? BLACK : WHITE);
-                    }
+                                       }
                 }
             }
         }
+    }
+}
 static int selecao = 0;
 
 void telas_resetar_selecao(int padrao)
