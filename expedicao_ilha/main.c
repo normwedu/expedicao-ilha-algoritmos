@@ -42,6 +42,7 @@ int main ()
     Tela tela_anterior = TELA_MENU;
     int fechar = 0;
     int esperar_soltar = 0;
+    int resposta;
     
     InitWindow(576, 320, "Expedição na Ilha dos Algoritmos");
     SetTargetFPS(30);
