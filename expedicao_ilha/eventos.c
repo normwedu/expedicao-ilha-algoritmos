@@ -18,7 +18,9 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
             {
                 jogador->energia -= 5;
                  jogador->energia_perdida += 5;
-                jogador->armadilhas++;
+                               jogador->armadilhas++;
+                jogo->mensagem = "Armadilha! -5 de energia";
+                jogo->tempoMensagem = 2.0f;
                 jogo->mapa[l][c] = '.';
             }
         }
@@ -41,14 +43,18 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
     {
         jogador->energia += 9;
          jogador->energia_recuperada += 9;
-        jogador->recargas++;
+               jogador->recargas++;
+        jogo->mensagem = "Recarga! +9 de energia";
+        jogo->tempoMensagem = 2.0f;
         jogo->mapa[linha][coluna] = '.';
     }
     else if (evento == 'E')
     {
         jogador->energia -= 8;
          jogador->energia_perdida += 8;
-        jogador->eventos++;
+               jogador->eventos++;
+        jogo->mensagem = "Evento! -8 de energia";
+        jogo->tempoMensagem = 2.0f;
         jogo->mapa[linha][coluna] = '.';
     }
     else if (evento == 'S')
@@ -182,7 +188,10 @@ void desenhar_hud(const Jogador *jogador, const Jogo *jogo)
     DrawRectangle(366, y + 11, (int)(190 * prop), 20, cor_barra);
     DrawRectangleLines(366, y + 11, 190, 20, GRAY);
 
-    DrawText("W A S D mover   |   R reiniciar   |   Q desistir", 12, y + 38, 12, GRAY);
+      if (jogo->tempoMensagem > 0)
+        DrawText(jogo->mensagem, 12, y + 38, 14, GOLD);
+    else
+        DrawText("W A S D mover   |   R reiniciar   |   Q desistir", 12, y + 38, 12, GRAY);
 }
 
 void desenhar_aviso_saida(const Jogo *jogo)
@@ -266,6 +275,9 @@ int desenhar_tela_final(Tela tipo, const Jogador *jogador, const Jogo *jogo)
                       TextFormat("-%d / +%d", jogador->energia_perdida, jogador->energia_recuperada));
     linha_estatistica(cx, 7, "Tempo de jogo", TextFormat("%02d:%02d", tempo / 60, tempo % 60));
 
-    texto_centro("A/D ou setas: escolher   |   ENTER: confirmar", cx, 354, 14, GRAY);
-    return desenhar_botoes(rotulos, 2, cx - 200, 308, 190, 40, 20, 1);
+    texto_centro("R jogar novamente   |   Q sair   |   A/D + ENTER: escolher", cx, 354, 14, GRAY);
+    int botao = desenhar_botoes(rotulos, 2, cx - 200, 308, 190, 40, 20, 1);
+    if (IsKeyPressed(KEY_R)) return 0;
+    if (IsKeyPressed(KEY_Q)) return 2;
+    return botao;
 }
