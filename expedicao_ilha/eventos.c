@@ -107,7 +107,7 @@ void desenhar_eventos(Jogo *jogo)
                     }
                 }
             }
-
+        }
 static int selecao = 0;
 
 void telas_resetar_selecao(int padrao)
