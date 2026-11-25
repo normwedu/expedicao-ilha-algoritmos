@@ -21,6 +21,14 @@ void iniciar_jogador(Jogador * jogador, Jogo *jogo)
     jogador->ultimaLinha = jogo->JogadorLinha;
     jogador->reiniciar = 0;
     jogador->sair = 0;
+    jogador->energia_inicial = jogador->energia;
+    jogador->passos = 0;
+    jogador->armadilhas = 0;
+    jogador->eventos = 0;
+    jogador->recargas = 0;
+    jogador->energia_perdida = 0;
+    jogador->energia_recuperada = 0;
+    jogador->tempo = 0;
 
 }
 
@@ -138,6 +146,8 @@ void atualizar_jogador(Jogador *jogador, Jogo *jogo)
             linha != jogador->ultimaLinha)
     {
         jogador->energia -= 1;
+        jogador->energia_perdida += 1;
+        jogador->passos++;
         jogador->ultimaColuna = coluna;
         jogador->ultimaLinha = linha;
     }
