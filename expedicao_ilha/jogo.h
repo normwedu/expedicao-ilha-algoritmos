@@ -17,6 +17,8 @@ typedef struct
 int totalCristais;
 int venceu;
 float avisoSaida;
+const char *mensagem;
+float tempoMensagem;
 } Jogo;
 
 int carregar_mapa(const char *carregaMapa, Jogo *j);
