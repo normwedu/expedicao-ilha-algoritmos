@@ -15,7 +15,7 @@ typedef struct
     int energia;
     int sair;
 int totalCristais;
-int venceu
+int venceu;
 float avisoSaida;
 } Jogo;
 
