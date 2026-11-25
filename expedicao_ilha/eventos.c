@@ -17,6 +17,8 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
             if (jogo->mapa[l][c] == 'A')
             {
                 jogador->energia -= 5;
+                 jogador->energia_perdida += 5;
+                jogador->armadilhas++;
                 jogo->mapa[l][c] = '.';
             }
         }
@@ -38,12 +40,27 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
     else if (evento == 'R')
     {
         jogador->energia += 9;
+         jogador->energia_recuperada += 9;
+        jogador->recargas++;
         jogo->mapa[linha][coluna] = '.';
     }
     else if (evento == 'E')
     {
         jogador->energia -= 8;
+         jogador->energia_perdida += 8;
+        jogador->eventos++;
         jogo->mapa[linha][coluna] = '.';
+    }
+    else if (evento == 'S')
+    {
+        if (jogo->cristais >= jogo->MetaCristais)
+        {
+            jogo->venceu = 1;
+        }
+        else
+        {
+            jogo->avisoSaida = 2.5f;
+        }
     }
 }
 
@@ -78,7 +95,15 @@ void desenhar_eventos(Jogo *jogo)
                 DrawCircleLines(x + 16, y + 16, 8, PURPLE);
                 DrawCircleLines(x + 16, y + 16, 7, PURPLE);
             }
-
-        }
-    }
-}
+            else if (jogo->mapa[linha][coluna] == 'S')
+            {
+                int qi, qj;
+                for (qi = 0; qi < 4; qi++)
+                {
+                    for (qj = 0; qj < 4; qj++)
+                    {
+                        DrawRectangle(x + qj * 8, y + qi * 8, 8, 8,
+                                      ((qi + qj) % 2 == 0) ? BLACK : WHITE);
+                    }
+                }
+            }
