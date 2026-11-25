@@ -1,6 +1,6 @@
 #include "eventos.h"
 #include "raylib.h"
-
+#include <math.h>
 
 void verificar_evento(Jogador *jogador, Jogo *jogo)
 {
@@ -107,3 +107,163 @@ void desenhar_eventos(Jogo *jogo)
                     }
                 }
             }
+
+static int selecao = 0;
+
+void telas_resetar_selecao(int padrao)
+{
+    selecao = padrao;
+}
+
+static void texto_centro(const char *texto, int cx, int y, int tamanho, Color cor)
+{
+    DrawText(texto, cx - MeasureText(texto, tamanho) / 2, y, tamanho, cor);
+}
+
+static int desenhar_botoes(const char *rotulos[], int n, int x0, int y0,
+                           int w, int h, int espaco, int horiz)
+{
+    int i, ativado = -1;
+
+    if (IsKeyPressed(horiz ? KEY_D : KEY_S) || IsKeyPressed(horiz ? KEY_RIGHT : KEY_DOWN))
+        selecao = (selecao + 1) % n;
+    if (IsKeyPressed(horiz ? KEY_A : KEY_W) || IsKeyPressed(horiz ? KEY_LEFT : KEY_UP))
+        selecao = (selecao + n - 1) % n;
+    if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE))
+        ativado = selecao;
+
+    for (i = 0; i < n; i++)
+    {
+        Rectangle r = { x0 + (horiz ? i * (w + espaco) : 0), y0 + (horiz ? 0 : i * (h + espaco)), w, h };
+
+        if (CheckCollisionPointRec(GetMousePosition(), r) && IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
+            ativado = i;
+
+        DrawRectangleRec(r, i == selecao ? (Color){ 60, 110, 170, 255 } : (Color){ 36, 50, 68, 255 });
+        DrawRectangleLinesEx(r, 2, i == selecao ? GOLD : GRAY);
+        texto_centro(rotulos[i], r.x + w / 2, r.y + h / 2 - 10, 20, i == selecao ? WHITE : LIGHTGRAY);
+    }
+    return ativado;
+}
+
+int desenhar_menu(const Jogo *jogo)
+{
+    const char *rotulos[2] = { "Entrar no jogo", "Sair do jogo" };
+    int cx = GetScreenWidth() / 2, h = GetScreenHeight();
+
+    texto_centro("EXPEDIÇÃO NA", cx, h / 2 - 160, 28, LIGHTGRAY);
+    texto_centro("ILHA DOS ALGORITMOS", cx, h / 2 - 130, 36, GOLD);
+    texto_centro(TextFormat("Colete %d cristais e encontre a saída antes que a energia acabe!",
+                            jogo->MetaCristais), cx, h / 2 - 76, 16, RAYWHITE);
+    texto_centro("W/S ou setas: escolher   |   ENTER: confirmar", cx, h - 74, 14, GRAY);
+    texto_centro("No jogo:  W A S D mover   |   Q desistir   |   R reiniciar", cx, h - 50, 14, GRAY);
+
+    return desenhar_botoes(rotulos, 2, cx - 120, h / 2 - 40, 240, 44, 14, 0);
+}
+
+void desenhar_hud(const Jogador *jogador, const Jogo *jogo)
+{
+    int y = GetScreenHeight() - HUD_ALTURA;
+    int energia = jogador->energia > 0 ? jogador->energia : 0;
+    float prop = fminf((float)energia / jogador->energia_inicial, 1.0f);
+    Color cor_barra = prop > 0.5f ? GREEN : prop > 0.25f ? ORANGE : RED;
+
+    DrawRectangle(0, y, GetScreenWidth(), HUD_ALTURA, COR_FUNDO);
+    DrawRectangle(0, y, GetScreenWidth(), 2, GRAY);
+
+    DrawCircle(24, y + 20, 8, GOLD);
+    DrawText(TextFormat("Cristais: %d / %d", jogo->cristais, jogo->MetaCristais), 40, y + 11, 20,
+             jogo->cristais >= jogo->MetaCristais ? GREEN : RAYWHITE);
+
+    DrawText(TextFormat("Energia: %d", energia), 232, y + 11, 20, RAYWHITE);
+    DrawRectangle(366, y + 11, 190, 20, (Color){ 50, 60, 75, 255 });
+    DrawRectangle(366, y + 11, (int)(190 * prop), 20, cor_barra);
+    DrawRectangleLines(366, y + 11, 190, 20, GRAY);
+
+    DrawText("W A S D mover   |   R reiniciar   |   Q desistir", 12, y + 38, 12, GRAY);
+}
+
+void desenhar_aviso_saida(const Jogo *jogo)
+{
+    if (jogo->avisoSaida <= 0) return;
+
+    float alfa = fminf(jogo->avisoSaida / 0.5f, 1.0f);
+    int faltam = jogo->MetaCristais - jogo->cristais;
+    const char *linha1 = "Você ainda não possui cristais suficientes!";
+    int w = MeasureText(linha1, 20) + 40, h = 66;
+    int cx = GetScreenWidth() / 2;
+    int x = cx - w / 2, y = (GetScreenHeight() - HUD_ALTURA) / 2 - h / 2;
+
+    DrawRectangle(x, y, w, h, Fade((Color){ 110, 20, 20, 255 }, 0.92f * alfa));
+    DrawRectangleLines(x, y, w, h, Fade(WHITE, alfa));
+    texto_centro(linha1, cx, y + 12, 20, Fade(WHITE, alfa));
+    texto_centro(TextFormat("Faltam %d %s para liberar a saída.", faltam, faltam == 1 ? "cristal" : "cristais"),
+                 cx, y + 38, 16, Fade(LIGHTGRAY, alfa));
+}
+
+int desenhar_confirmacao(const char *titulo, const char *mensagem)
+{
+    const char *rotulos[2] = { "Sim", "Não" };
+    int cx = GetScreenWidth() / 2, cy = GetScreenHeight() / 2;
+    int botao;
+
+    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.65f));
+    DrawRectangle(cx - 220, cy - 90, 440, 180, COR_FUNDO);
+    DrawRectangleLines(cx - 220, cy - 90, 440, 180, GOLD);
+    texto_centro(titulo, cx, cy - 72, 26, GOLD);
+    texto_centro(mensagem, cx, cy - 32, 16, RAYWHITE);
+    texto_centro("S = Sim     N = Não", cx, cy + 66, 14, GRAY);
+
+    botao = desenhar_botoes(rotulos, 2, cx - 130, cy + 14, 120, 40, 20, 1);
+    if (IsKeyPressed(KEY_S) || botao == 0) return 1;
+    if (IsKeyPressed(KEY_N) || IsKeyPressed(KEY_ESCAPE) || botao == 1) return 0;
+    return -1;
+}
+
+static void linha_estatistica(int cx, int i, const char *nome, const char *valor)
+{
+    DrawText(nome, cx - 180, 112 + i * 22, 18, LIGHTGRAY);
+    DrawText(valor, cx + 180 - MeasureText(valor, 18), 112 + i * 22, 18, RAYWHITE);
+}
+
+int desenhar_tela_final(Tela tipo, const Jogador *jogador, const Jogo *jogo)
+{
+    const char *rotulos[2] = { "Jogar novamente", "Menu principal" };
+    const char *titulo = "DESISTÊNCIA", *subtitulo = "Você abandonou a expedição.";
+    Color cor = ORANGE;
+    int cx = GetScreenWidth() / 2;
+    int energia = jogador->energia > 0 ? jogador->energia : 0;
+    int tempo = (int)jogador->tempo;
+
+    if (tipo == TELA_VITORIA)
+    {
+        titulo = "VITÓRIA!";
+        subtitulo = "Você chegou à saída com os cristais necessários!";
+        cor = (Color){ 90, 210, 120, 255 };
+    }
+    else if (tipo == TELA_DERROTA)
+    {
+        titulo = "DERROTA";
+        subtitulo = "Fim de jogo: sua energia chegou a 0.";
+        cor = (Color){ 235, 70, 70, 255 };
+    }
+
+    texto_centro(titulo, cx, 20, 44, cor);
+    texto_centro(subtitulo, cx, 72, 18, RAYWHITE);
+    DrawRectangle(cx - 200, 102, 400, 192, (Color){ 28, 40, 56, 255 });
+    DrawRectangleLines(cx - 200, 102, 400, 192, cor);
+
+    linha_estatistica(cx, 0, "Cristais coletados", TextFormat("%d / %d  (meta %d)",
+                      jogo->cristais, jogo->totalCristais, jogo->MetaCristais));
+    linha_estatistica(cx, 1, "Energia restante", TextFormat("%d / %d", energia, jogador->energia_inicial));
+    linha_estatistica(cx, 2, "Passos dados", TextFormat("%d", jogador->passos));
+    linha_estatistica(cx, 3, "Armadilhas ativadas (A)", TextFormat("%d", jogador->armadilhas));
+    linha_estatistica(cx, 4, "Eventos ativados (E)", TextFormat("%d", jogador->eventos));
+    linha_estatistica(cx, 5, "Recargas coletadas (R)", TextFormat("%d", jogador->recargas));
+    linha_estatistica(cx, 6, "Energia gasta / recuperada",
+                      TextFormat("-%d / +%d", jogador->energia_perdida, jogador->energia_recuperada));
+    linha_estatistica(cx, 7, "Tempo de jogo", TextFormat("%02d:%02d", tempo / 60, tempo % 60));
+
+    texto_centro("A/D ou setas: escolher   |   ENTER: confirmar", cx, 354, 14, GRAY);
+    return desenhar_botoes(rotulos, 2, cx - 200, 308, 190, 40, 20, 1);
+}
