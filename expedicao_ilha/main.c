@@ -3,10 +3,62 @@
 #include "eventos.h"
 #include <raylib.h>
 #include <stdio.h>
+#include <string.h>
+
+static int arquivo_mapa_valido(const char *nome)
+{
+    FILE *arquivo = fopen(nome, "r");
+    char linha[256];
+    int linhas, colunas, energia, meta, l, c, ch;
+
+    if (arquivo == NULL)
+        return 1;
+
+    if (fscanf(arquivo, "%d %d %d %d", &linhas, &colunas, &energia, &meta) != 4)
+    {
+        fclose(arquivo);
+        return 1; 
+    }
+
+    while ((ch = fgetc(arquivo)) != '\n' && ch != EOF)
+        ;
+
+    for (l = 0; l < linhas; l++)
+    {
+        if (fgets(linha, sizeof(linha), arquivo) == NULL)
+        {
+            printf("Mapa incompleto!\n");
+            fclose(arquivo);
+            return 0;
+        }
+        linha[strcspn(linha, "\r\n")] = '\0';
+
+        if ((int)strlen(linha) != colunas)
+        {
+            printf("Linha %d do mapa com tamanho errado!\n", l + 1);
+            fclose(arquivo);
+            return 0;
+        }
+
+        for (c = 0; c < colunas; c++)
+        {
+            if (strchr("#.PSCRAE", linha[c]) == NULL)
+            {
+                printf("Simbolo invalido '%c' no mapa!\n", linha[c]);
+                fclose(arquivo);
+                return 0;
+            }
+        }
+    }
+
+    fclose(arquivo);
+    return 1;
+}
+
 
 static int nova_partida(Jogo *j, Jogador *jogador)
 {
-    if (!carregar_mapa("mapa1.txt", j))
+       if (!arquivo_mapa_valido("mapa1.txt") || !carregar_mapa("mapa1.txt", j))
     {
         return 0;
     }
@@ -14,6 +66,7 @@ static int nova_partida(Jogo *j, Jogador *jogador)
     j->cristais = 0;
     j->venceu = 0;
     j->avisoSaida = 0;
+    j->tempoMensagem = 0;
     iniciar_jogador(jogador, j);
     return 1;
 }
@@ -43,11 +96,10 @@ int main ()
     int fechar = 0;
     int esperar_soltar = 0;
     int resposta;
-    
-    InitWindow(576, 320, "Expedição na Ilha dos Algoritmos");
+    InitWindow(576, 320 + HUD_ALTURA, "Expedição na Ilha dos Algoritmos");
     SetTargetFPS(30);
     SetExitKey(KEY_NULL);
-    if (carregar_mapa("mapa1.txt", &j))
+    if (arquivo_mapa_valido("mapa1.txt") && carregar_mapa("mapa1.txt", &j))
     {
         iniciar_jogador(&jogador, &j);
     }
@@ -86,14 +138,18 @@ int main ()
             {
                 j.avisoSaida -= GetFrameTime();
             }
-            if (jogador.energia <= 0)
+            if (j.tempoMensagem > 0)
+            {
+                j.tempoMensagem -= GetFrameTime();
+            }
+                       if (j.venceu == 1)
+            {
+                tela = ir_para(TELA_VITORIA, 0);
+            }
+            else if (jogador.energia <= 0)
             {
                 jogador.energia = 0;
                 tela = ir_para(TELA_DERROTA, 0);
-            }
-            else if (j.venceu == 1)
-            {
-                tela = ir_para(TELA_VITORIA, 0);
             }
         }
         BeginDrawing();
@@ -151,7 +207,11 @@ if (tela == TELA_MENU)
         else
         {
             resposta = desenhar_tela_final(tela, &jogador, &j);
-            if (resposta >= 0)
+            if (resposta == 2)
+            {
+                fechar = 1;
+            }
+            else if (resposta >= 0)
             {
                 if (nova_partida(&j, &jogador))
                 {
