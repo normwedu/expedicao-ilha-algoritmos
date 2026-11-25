@@ -9,9 +9,17 @@
 typedef struct {
     Vector2 posicao_personagem;
     Color cor;
-  int energia;
+    int energia;
     int ultimaColuna;
     int ultimaLinha;
+    int energia_inicial;
+    int passos;
+    int armadilhas;
+    int eventos;
+    int recargas;
+    int energia_perdida;
+    int energia_recuperada;
+    float tempo;
 
 int reiniciar;
 int sair;
