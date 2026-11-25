@@ -4,14 +4,17 @@
 
 void verificar_evento(Jogador *jogador, Jogo *jogo)
 {
-    int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
-    int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
-    if (linha < 0 || linha >= 10 ||
-            coluna < 0 || coluna >= 18)
+   int coluna_esquerda = (int)jogador->posicao_personagem.x / 32;
+    int coluna_direita = (int)(jogador->posicao_personagem.x + 31) / 32;
+    int linha_superior = (int)jogador->posicao_personagem.y / 32;
+    int linha_inferior = (int)(jogador->posicao_personagem.y + 31) / 32;
+    int l, c;
+
+    for (l = linha_superior; l <= linha_inferior; l++)
     {
-        return;
-    }
-    char evento = jogo->mapa[linha][coluna];
+        for (c = coluna_esquerda; c <= coluna_direita; c++)
+        {
+            char evento = jogo->mapa[l][c];
     if (evento == 'C')
     {
         jogo->cristais++;
