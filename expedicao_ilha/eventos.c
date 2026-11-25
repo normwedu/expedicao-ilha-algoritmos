@@ -4,7 +4,7 @@
 
 void verificar_evento(Jogador *jogador, Jogo *jogo)
 {
-   int coluna_esquerda = (int)jogador->posicao_personagem.x / 32;
+    int coluna_esquerda = (int)jogador->posicao_personagem.x / 32;
     int coluna_direita = (int)(jogador->posicao_personagem.x + 31) / 32;
     int linha_superior = (int)jogador->posicao_personagem.y / 32;
     int linha_inferior = (int)(jogador->posicao_personagem.y + 31) / 32;
@@ -14,7 +14,22 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
     {
         for (c = coluna_esquerda; c <= coluna_direita; c++)
         {
-            char evento = jogo->mapa[l][c];
+            if (jogo->mapa[l][c] == 'A')
+            {
+                jogador->energia -= 5;
+                jogo->mapa[l][c] = '.';
+            }
+        }
+    }
+
+    int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
+    int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
+    if (linha < 0 || linha >= 10 ||
+            coluna < 0 || coluna >= 18)
+    {
+        return;
+    }
+    char evento = jogo->mapa[linha][coluna];
     if (evento == 'C')
     {
         jogo->cristais++;
@@ -23,11 +38,6 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
     else if (evento == 'R')
     {
         jogador->energia += 9;
-        jogo->mapa[linha][coluna] = '.';
-    }
-    else if (evento == 'A')
-    {
-        jogador->energia -= 5;
         jogo->mapa[linha][coluna] = '.';
     }
     else if (evento == 'E')
