@@ -73,11 +73,9 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
 void desenhar_eventos(Jogo *jogo)
 {
     int linha, coluna;
-    for (linha = 0; linha < 10; linha++)
-
+   for (linha = 0; linha < jogo->linhas; linha++)
     {
-        for (coluna = 0; coluna < 18; coluna++)
-
+         for (coluna = 0; coluna < jogo->colunas; coluna++)
         {
             int x = coluna * 32;
             int y = linha * 32;
@@ -192,6 +190,9 @@ void desenhar_hud(const Jogador *jogador, const Jogo *jogo)
         DrawText(jogo->mensagem, 12, y + 38, 14, GOLD);
     else
         DrawText("W A S D mover   |   R reiniciar   |   Q desistir", 12, y + 38, 12, GRAY);
+        DrawText(TextFormat("Turnos: %d", jogador->passos), 440, y + 36, 18, RAYWHITE);
+    DrawText("Legenda: azul = você | cinza escuro = parede | círculo dourado = cristal", 12, y + 58, 12, GRAY);
+    DrawText("verde = R (+energia) | vermelho = A (armadilha) | roxo = E (evento) | xadrez = S (saída)", 12, y + 70, 12, GRAY);
 }
 
 void desenhar_aviso_saida(const Jogo *jogo)
@@ -267,8 +268,7 @@ int desenhar_tela_final(Tela tipo, const Jogador *jogador, const Jogo *jogo)
     linha_estatistica(cx, 0, "Cristais coletados", TextFormat("%d / %d  (meta %d)",
                       jogo->cristais, jogo->totalCristais, jogo->MetaCristais));
     linha_estatistica(cx, 1, "Energia restante", TextFormat("%d / %d", energia, jogador->energia_inicial));
-    linha_estatistica(cx, 2, "Passos dados", TextFormat("%d", jogador->passos));
-    linha_estatistica(cx, 3, "Armadilhas ativadas (A)", TextFormat("%d", jogador->armadilhas));
+    linha_estatistica(cx, 2, "Turnos jogados", TextFormat("%d", jogador->passos));   linha_estatistica(cx, 3, "Armadilhas ativadas (A)", TextFormat("%d", jogador->armadilhas));
     linha_estatistica(cx, 4, "Eventos ativados (E)", TextFormat("%d", jogador->eventos));
     linha_estatistica(cx, 5, "Recargas coletadas (R)", TextFormat("%d", jogador->recargas));
     linha_estatistica(cx, 6, "Energia gasta / recuperada",
