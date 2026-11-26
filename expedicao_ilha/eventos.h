@@ -1,7 +1,7 @@
 #ifndef EVENTOS_H
 #define EVENTOS_H
 
-#define HUD_ALTURA 56
+#define HUD_ALTURA 84
 #define COR_FUNDO (Color){ 18, 26, 38, 255 }
 #include "jogo.h"
 #include "jogador.h"
