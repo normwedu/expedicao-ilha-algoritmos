@@ -1,33 +1,36 @@
 # depslib dependency file v1.0
-1795469393 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/eventos.c
+1795729720 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/eventos.c
 	"eventos.h"
 	"raylib.h"
+	<math.h>
 
-1795469437 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.c
+1795689037 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.c
 	"jogador.h"
 	"jogo.h"
 	<raylib.h>
 	<stdio.h>
+	<math.h>
 
-1795469481 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/main.c
+1795689037 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/main.c
 	"jogo.h"
 	"jogador.h"
 	"eventos.h"
 	<raylib.h>
 	<stdio.h>
+	<string.h>
 
-1795469545 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogo.h
+1795689037 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogo.h
 
-1795470252 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/mapa.c
+1795470488 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/mapa.c
 	<stdio.h>
 	"jogo.h"
 	<raylib.h>
 
-1794487168 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/eventos.h
+1795689037 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/eventos.h
 	"jogo.h"
 	"jogador.h"
 
-1794488555 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.h
+1795689037 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.h
 	"raylib.h"
 	"jogo.h"
 

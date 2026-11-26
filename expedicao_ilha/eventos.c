@@ -17,8 +17,8 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
             if (jogo->mapa[l][c] == 'A')
             {
                 jogador->energia -= 5;
-                 jogador->energia_perdida += 5;
-                               jogador->armadilhas++;
+                jogador->energia_perdida += 5;
+                jogador->armadilhas++;
                 jogo->mensagem = "Armadilha! -5 de energia";
                 jogo->tempoMensagem = 2.0f;
                 jogo->mapa[l][c] = '.';
@@ -28,7 +28,7 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
 
     int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
     int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
-       if (linha < 0 || linha >= jogo->linhas ||
+    if (linha < 0 || linha >= jogo->linhas ||
             coluna < 0 || coluna >= jogo->colunas)
     {
         return;
@@ -42,8 +42,8 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
     else if (evento == 'R')
     {
         jogador->energia += 9;
-         jogador->energia_recuperada += 9;
-               jogador->recargas++;
+        jogador->energia_recuperada += 9;
+        jogador->recargas++;
         jogo->mensagem = "Recarga! +9 de energia";
         jogo->tempoMensagem = 2.0f;
         jogo->mapa[linha][coluna] = '.';
@@ -51,8 +51,8 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
     else if (evento == 'E')
     {
         jogador->energia -= 8;
-         jogador->energia_perdida += 8;
-               jogador->eventos++;
+        jogador->energia_perdida += 8;
+        jogador->eventos++;
         jogo->mensagem = "Evento! -8 de energia";
         jogo->tempoMensagem = 2.0f;
         jogo->mapa[linha][coluna] = '.';
@@ -73,9 +73,9 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
 void desenhar_eventos(Jogo *jogo)
 {
     int linha, coluna;
-   for (linha = 0; linha < jogo->linhas; linha++)
+    for (linha = 0; linha < jogo->linhas; linha++)
     {
-         for (coluna = 0; coluna < jogo->colunas; coluna++)
+        for (coluna = 0; coluna < jogo->colunas; coluna++)
         {
             int x = coluna * 32;
             int y = linha * 32;
@@ -108,7 +108,7 @@ void desenhar_eventos(Jogo *jogo)
                     {
                         DrawRectangle(x + qj * 8, y + qi * 8, 8, 8,
                                       ((qi + qj) % 2 == 0) ? BLACK : WHITE);
-                                       }
+                    }
                 }
             }
         }
@@ -145,7 +145,13 @@ static int desenhar_botoes(const char *rotulos[], int n, int x0, int y0,
         if (CheckCollisionPointRec(GetMousePosition(), r) && IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
             ativado = i;
 
-        DrawRectangleRec(r, i == selecao ? (Color){ 60, 110, 170, 255 } : (Color){ 36, 50, 68, 255 });
+        DrawRectangleRec(r, i == selecao ? (Color)
+        {
+            60, 110, 170, 255
+        } : (Color)
+        {
+            36, 50, 68, 255
+        });
         DrawRectangleLinesEx(r, 2, i == selecao ? GOLD : GRAY);
         texto_centro(rotulos[i], r.x + w / 2, r.y + h / 2 - 10, 20, i == selecao ? WHITE : LIGHTGRAY);
     }
@@ -182,15 +188,20 @@ void desenhar_hud(const Jogador *jogador, const Jogo *jogo)
              jogo->cristais >= jogo->MetaCristais ? GREEN : RAYWHITE);
 
     DrawText(TextFormat("Energia: %d", energia), 232, y + 11, 20, RAYWHITE);
-    DrawRectangle(366, y + 11, 190, 20, (Color){ 50, 60, 75, 255 });
+    DrawRectangle(366, y + 11, 190, 20, (Color)
+    {
+        50, 60, 75, 255
+    });
     DrawRectangle(366, y + 11, (int)(190 * prop), 20, cor_barra);
     DrawRectangleLines(366, y + 11, 190, 20, GRAY);
 
-      if (jogo->tempoMensagem > 0)
+    if (jogo->tempoMensagem > 0)
         DrawText(jogo->mensagem, 12, y + 38, 14, GOLD);
     else
+    {
         DrawText("W A S D mover   |   R reiniciar   |   Q desistir", 12, y + 38, 12, GRAY);
-        DrawText(TextFormat("Turnos: %d", jogador->passos), 440, y + 36, 18, RAYWHITE);
+    }
+    DrawText(TextFormat("Turnos: %d", jogador->passos), 440, y + 36, 18, RAYWHITE);
     DrawText("Legenda: azul = você | cinza escuro = parede | círculo dourado = cristal", 12, y + 58, 12, GRAY);
     DrawText("verde = R (+energia) | vermelho = A (armadilha) | roxo = E (evento) | xadrez = S (saída)", 12, y + 70, 12, GRAY);
 }
@@ -206,7 +217,10 @@ void desenhar_aviso_saida(const Jogo *jogo)
     int cx = GetScreenWidth() / 2;
     int x = cx - w / 2, y = (GetScreenHeight() - HUD_ALTURA) / 2 - h / 2;
 
-    DrawRectangle(x, y, w, h, Fade((Color){ 110, 20, 20, 255 }, 0.92f * alfa));
+    DrawRectangle(x, y, w, h, Fade((Color)
+    {
+        110, 20, 20, 255
+    }, 0.92f * alfa));
     DrawRectangleLines(x, y, w, h, Fade(WHITE, alfa));
     texto_centro(linha1, cx, y + 12, 20, Fade(WHITE, alfa));
     texto_centro(TextFormat("Faltam %d %s para liberar a saída.", faltam, faltam == 1 ? "cristal" : "cristais"),
@@ -251,24 +265,34 @@ int desenhar_tela_final(Tela tipo, const Jogador *jogador, const Jogo *jogo)
     {
         titulo = "VITÓRIA!";
         subtitulo = "Você chegou à saída com os cristais necessários!";
-        cor = (Color){ 90, 210, 120, 255 };
+        cor = (Color)
+        {
+            90, 210, 120, 255
+        };
     }
     else if (tipo == TELA_DERROTA)
     {
         titulo = "DERROTA";
         subtitulo = "Fim de jogo: sua energia chegou a 0.";
-        cor = (Color){ 235, 70, 70, 255 };
+        cor = (Color)
+        {
+            235, 70, 70, 255
+        };
     }
 
     texto_centro(titulo, cx, 20, 44, cor);
     texto_centro(subtitulo, cx, 72, 18, RAYWHITE);
-    DrawRectangle(cx - 200, 102, 400, 192, (Color){ 28, 40, 56, 255 });
+    DrawRectangle(cx - 200, 102, 400, 192, (Color)
+    {
+        28, 40, 56, 255
+    });
     DrawRectangleLines(cx - 200, 102, 400, 192, cor);
 
     linha_estatistica(cx, 0, "Cristais coletados", TextFormat("%d / %d  (meta %d)",
                       jogo->cristais, jogo->totalCristais, jogo->MetaCristais));
     linha_estatistica(cx, 1, "Energia restante", TextFormat("%d / %d", energia, jogador->energia_inicial));
-    linha_estatistica(cx, 2, "Turnos jogados", TextFormat("%d", jogador->passos));   linha_estatistica(cx, 3, "Armadilhas ativadas (A)", TextFormat("%d", jogador->armadilhas));
+    linha_estatistica(cx, 2, "Turnos jogados", TextFormat("%d", jogador->passos));
+    linha_estatistica(cx, 3, "Armadilhas ativadas (A)", TextFormat("%d", jogador->armadilhas));
     linha_estatistica(cx, 4, "Eventos ativados (E)", TextFormat("%d", jogador->eventos));
     linha_estatistica(cx, 5, "Recargas coletadas (R)", TextFormat("%d", jogador->recargas));
     linha_estatistica(cx, 6, "Energia gasta / recuperada",
