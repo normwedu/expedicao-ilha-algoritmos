@@ -17,7 +17,7 @@ void iniciar_jogador(Jogador * jogador, Jogo *jogo)
     jogador->posicao_personagem.y = jogo->JogadorLinha * TAMANHO;
     jogador -> cor =BLUE;
     jogador->ultimaColuna = jogo->JogadorColuna;
-    jogador->energia = ENERGIA;
+    jogador->energia = jogo->energia;
     jogador->ultimaLinha = jogo->JogadorLinha;
     jogador->reiniciar = 0;
     jogador->sair = 0;
@@ -123,7 +123,6 @@ static void mover_jogador(Jogador *jogador, Jogo *jogo, float direcaoX, float di
 
 void atualizar_jogador(Jogador *jogador, Jogo *jogo)
 {
-    float velocidade = 200.0f * GetFrameTime();
       float direcaoX = 0;
     float direcaoY = 0;
 
