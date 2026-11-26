@@ -18,7 +18,7 @@ int carregar_mapa(const char *carregaMapa, Jogo *j)
         j->cristais = 0;
         if (fscanf(arquivo, "%d %d %d %d", &j->linhas, &j->colunas, &j->energia, &j->MetaCristais) != 4)
         {
-            printf("Erro ao ler o cabecalho!. Arquivo corrompido!\n");
+            printf("Erro ao ler o cabecalho! Arquivo corrompido!\n");
             fclose(arquivo);
             return 0;
         }

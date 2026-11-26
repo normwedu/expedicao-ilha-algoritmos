@@ -14,11 +14,11 @@ typedef struct
     int MetaCristais;
     int energia;
     int sair;
-int totalCristais;
-int venceu;
-float avisoSaida;
-const char *mensagem;
-float tempoMensagem;
+    int totalCristais;
+    int venceu;
+    float avisoSaida;
+    const char *mensagem;
+    float tempoMensagem;
 } Jogo;
 
 int carregar_mapa(const char *carregaMapa, Jogo *j);

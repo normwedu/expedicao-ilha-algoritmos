@@ -4,7 +4,7 @@
 	"raylib.h"
 	<math.h>
 
-1795689037 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.c
+1795736963 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogador.c
 	"jogador.h"
 	"jogo.h"
 	<raylib.h>
@@ -19,9 +19,9 @@
 	<stdio.h>
 	<string.h>
 
-1795689037 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogo.h
+1795731711 /home/norman/expedicao-ilha-algoritmos/expedicao_ilha/jogo.h
 
-1795470488 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/mapa.c
+1795731787 source:/home/norman/expedicao-ilha-algoritmos/expedicao_ilha/mapa.c
 	<stdio.h>
 	"jogo.h"
 	<raylib.h>
