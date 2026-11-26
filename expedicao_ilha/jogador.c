@@ -62,63 +62,25 @@ int linha_inferior = (int)(y + TAMANHO - 1) / TAMANHO;
 
 static void mover_jogador(Jogador *jogador, Jogo *jogo, float direcaoX, float direcaoY)
 {
-    float passo_total = 200.0f * GetFrameTime();
-    float horizontalX = jogador->posicao_personagem.x;
-    float verticalY = jogador->posicao_personagem.y;
-    float distancia_andada = 0;
-
-    while (distancia_andada < passo_total)
+      float horizontalX = jogador->posicao_personagem.x + direcaoX * TAMANHO;
+        float verticalY = jogador->posicao_personagem.y + direcaoY * TAMANHO;
+      if (horizontalX < 0 || verticalY < 0 ||
+            horizontalX + TAMANHO > jogo->colunas * TAMANHO ||
+            verticalY + TAMANHO > jogo->linhas * TAMANHO)
     {
-        float passo = fminf(1.0f, passo_total - distancia_andada);
-
-        if (!posicao_valida(horizontalX + direcaoX * passo, verticalY + direcaoY * passo, jogo))
-            break;
-
-        horizontalX += direcaoX * passo;
-        verticalY += direcaoY * passo;
-        distancia_andada += passo;
-    }
-
-    if (distancia_andada < passo_total)
-    {
-        float resto = passo_total - distancia_andada;
-
-        if (direcaoX != 0)
-        {
-            float alinhado = roundf(verticalY / TAMANHO) * TAMANHO;
-            float diferenca = alinhado - verticalY;
-
-
-            if (fabsf(diferenca) <= DISTANCIA_ALINHAMENTO &&
-                    posicao_valida(horizontalX + direcaoX, alinhado, jogo))
-                verticalY += copysignf(fminf(fabsf(diferenca), resto), diferenca);
-        }
-        else
-        {
-            float alinhado = roundf(horizontalX / TAMANHO) * TAMANHO;
-            float diferenca = alinhado - horizontalX;
-
-            if (fabsf(diferenca) <= DISTANCIA_ALINHAMENTO &&
-                    posicao_valida(alinhado, verticalY + direcaoY, jogo))
-                horizontalX += copysignf(fminf(fabsf(diferenca), resto), diferenca);
-        }
-            if (horizontalX == jogador->posicao_personagem.x && verticalY == jogador->posicao_personagem.y)
-    {
-        float proximoX = horizontalX + direcaoX;
-        float proximoY = verticalY + direcaoY;
-
-        if (proximoX < 0 || proximoY < 0 ||
-                proximoX + TAMANHO > jogo->colunas * TAMANHO ||
-                proximoY + TAMANHO > jogo->linhas * TAMANHO)
-            jogo->mensagem = "Limite do mapa!";
-        else
-            jogo->mensagem = "Caminho bloqueado por uma parede!";
-
+        jogo->mensagem = "Limite do mapa!";
         jogo->tempoMensagem = 1.5f;
+        return;
     }
+
+    if (!posicao_valida(horizontalX, verticalY, jogo))
+    {
+        jogo->mensagem = "Caminho bloqueado por uma parede!";
+        jogo->tempoMensagem = 1.5f;
+        return;
     }
-    jogador->posicao_personagem.x = horizontalX;
     jogador->posicao_personagem.y = verticalY;
+        jogador->posicao_personagem.x = horizontalX;
 }
 
 void atualizar_jogador(Jogador *jogador, Jogo *jogo)
@@ -126,17 +88,17 @@ void atualizar_jogador(Jogador *jogador, Jogo *jogo)
       float direcaoX = 0;
     float direcaoY = 0;
 
-    if (IsKeyDown(KEY_D))  
+    if (IsKeyPressed(KEY_D))  
         direcaoX = 1;
 
-    else if (IsKeyDown(KEY_A))  
+    else if (IsKeyPressed(KEY_A))  
         direcaoX = -1;
 
-    else if (IsKeyDown(KEY_S))
+    else if (IsKeyPressed(KEY_S))
           direcaoY = 1;
 
         
-    else if (IsKeyDown(KEY_W)) 
+    else if (IsKeyPressed(KEY_W)) 
         direcaoY = -1;
 
      if (direcaoX != 0 || direcaoY != 0)
