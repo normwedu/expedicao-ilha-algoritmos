@@ -3,11 +3,8 @@
 #include <raylib.h>
 #include <stdio.h>
 #include <math.h>
-
-
-
-#define TAMANHO 32 // o tamanho é tanto do personagem quanto dos quadradinhos do mapa
-#define DISTANCIA_ALINHAMENTO 16 //é pra supostamente ajudar a não grudarmos nas quinas
+#define TAMANHO 32
+#define DISTANCIA_ALINHAMENTO 16
 
 
 void iniciar_jogador(Jogador * jogador, Jogo *jogo)
@@ -88,22 +85,22 @@ void atualizar_jogador(Jogador *jogador, Jogo *jogo)
       float direcaoX = 0;
     float direcaoY = 0;
 
-    if (IsKeyPressed(KEY_D))  
+    if (IsKeyPressed(KEY_D))
         direcaoX = 1;
 
-    else if (IsKeyPressed(KEY_A))  
+    else if (IsKeyPressed(KEY_A))
         direcaoX = -1;
 
     else if (IsKeyPressed(KEY_S))
           direcaoY = 1;
 
-        
-    else if (IsKeyPressed(KEY_W)) 
+
+    else if (IsKeyPressed(KEY_W))
         direcaoY = -1;
 
      if (direcaoX != 0 || direcaoY != 0)
         mover_jogador(jogador, jogo, direcaoX, direcaoY);
-     
+
 
     if (IsKeyPressed(KEY_R))
     {
