@@ -2,6 +2,8 @@
 #define EVENTOS_H
 
 #define HUD_ALTURA 84
+#define COR_AREIA (Color){ 236, 214, 160, 255 }
+#define COR_AGUA (Color){ 64, 156, 200, 255 }
 #define COR_FUNDO (Color){ 18, 26, 38, 255 }
 #include "jogo.h"
 #include "jogador.h"
