@@ -79,10 +79,15 @@ void desenhar_eventos(Jogo *jogo)
         {
             int x = coluna * 32;
             int y = linha * 32;
+            if (jogo -> mapa [linha][coluna]==#
+                DrawRectangle(x, y, 32, 32, COR_AGUA);
+            else
+                DrawRectangle(x, y, 32, 32, COR_AREIA);
 
             if (jogo->mapa[linha][coluna] == 'C')
             {
                 DrawCircle(x + 16, y + 16, 8, GOLD);
+                DrawCircleLines(x + 16, y + 16, 8, (Color){ 150, 100, 0, 255 });
             }
             else if (jogo->mapa[linha][coluna] == 'R')
             {
@@ -201,8 +206,8 @@ void desenhar_hud(const Jogador *jogador, const Jogo *jogo)
     {
         DrawText("W A S D mover   |   R reiniciar   |   Q desistir", 12, y + 38, 12, GRAY);
     }
-    DrawText(TextFormat("Turnos: %d", jogador->passos), 440, y + 36, 18, RAYWHITE);
-    DrawText("Legenda: azul = você | cinza escuro = parede | círculo dourado = cristal", 12, y + 58, 12, GRAY);
+    DrawText(TextFormat("Turnos: %d", jogador->passos), 440, y + 36, 18, RAYWHITE);  
+    DrawText("Legenda: marrom = você | água = parede | areia = caminho | círculo dourado = cristal", 12, y + 58, 12, GRAY);
     DrawText("verde = R (+energia) | vermelho = A (armadilha) | roxo = E (evento) | xadrez = S (saída)", 12, y + 70, 12, GRAY);
 }
 
