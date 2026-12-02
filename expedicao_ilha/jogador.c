@@ -134,6 +134,6 @@ void desenhar_jogador(Jogador *jogador)
         (int)jogador->posicao_personagem.y,
         TAMANHO,
         TAMANHO,
-        BLUE
+        (Color) { 120, 70, 40, 255 }
     );
 }
