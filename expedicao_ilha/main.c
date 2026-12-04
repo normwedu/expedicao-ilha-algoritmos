@@ -12,12 +12,12 @@ static int arquivo_mapa_valido(const char *nome)
     int linhas, colunas, energia, meta, l, c, ch;
 
     if (arquivo == NULL)
-        return 1;
+        return 0;
 
     if (fscanf(arquivo, "%d %d %d %d", &linhas, &colunas, &energia, &meta) != 4)
     {
         fclose(arquivo);
-        return 1; 
+        return 0;
     }
 
     while ((ch = fgetc(arquivo)) != '\n' && ch != EOF)

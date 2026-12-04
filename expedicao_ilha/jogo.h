@@ -24,4 +24,5 @@ typedef struct
 int carregar_mapa(const char *carregaMapa, Jogo *j);
 void desenhar_mapa(Jogo *j);
 
+
 #endif
