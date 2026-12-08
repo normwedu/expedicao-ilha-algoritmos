@@ -79,10 +79,7 @@ void desenhar_eventos(Jogo *jogo)
         {
             int x = coluna * 32;
             int y = linha * 32;
-            if (jogo -> mapa [linha][coluna] == '#')
-                DrawRectangle(x, y, 32, 32, COR_AGUA);
-            else
-                DrawRectangle(x, y, 32, 32, COR_AREIA);
+           
 
             if (jogo->mapa[linha][coluna] == 'C')
             {

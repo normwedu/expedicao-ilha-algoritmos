@@ -89,12 +89,14 @@ void desenhar_mapa(Jogo *j)
 
             if (j->mapa[l][c] == '#')
             {
-                DrawRectangle(x, y, 32, 32, DARKGRAY);
+                DrawRectangle(x, y, 32, 32, COR_AGUA);
             }
             else
             {
-                DrawRectangle(x, y, 32, 32, LIGHTGRAY);
+                DrawRectangle(x, y, 32, 32, COR_AREIA);
             }
+
+            
         }
     }
 }
