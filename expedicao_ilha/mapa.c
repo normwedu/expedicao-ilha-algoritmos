@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "jogo.h"
 #include <raylib.h>
+#include <string.h>
 
 int carregar_mapa(const char *carregaMapa, Jogo *j)
 {
@@ -34,10 +35,23 @@ int carregar_mapa(const char *carregaMapa, Jogo *j)
         int conta_P = 0;
         int conta_S = 0;
         for(l = 0; l < j->linhas; l++)
-        {
-            for(c = 0; c < j->colunas; c++)
+        {  char linha[256];
+
+            if (fscanf(arquivo, "%255s", linha) != 1 || (int)strlen(linha) != j->colunas)
             {
-                fscanf(arquivo, " %c", &j->mapa[l][c]);
+                printf("Linha %d do mapa ausente ou com tamanho errado!\n", l + 1);
+                fclose(arquivo);
+                return 0;
+            }
+         
+            for(c = 0; c < j->colunas; c++)
+            { if (strchr("#.PSCRAE", linha[c]) == NULL)
+                {
+                    printf("Simbolo invalido '%c' no mapa!\n", linha[c]);
+                    fclose(arquivo);
+                    return 0;
+                }
+              j->mapa[l][c] = linha[c];
 
                 if (j->mapa[l][c] == 'P')
                 {
@@ -77,7 +91,8 @@ void desenhar_mapa(Jogo *j)
     int l, c;
 
     for (l = 0; l < j->linhas; l++)
-    {
+    {  
+        
         for (c = 0; c < j->colunas; c++)
         {
             int x = c * 32;
