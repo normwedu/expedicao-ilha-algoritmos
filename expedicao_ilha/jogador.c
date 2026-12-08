@@ -2,8 +2,8 @@
 #include "jogo.h"
 #include <raylib.h>
 #include <stdio.h>
-#include <math.h>
-#define DISTANCIA_ALINHAMENTO 16
+
+
 
 
 void iniciar_jogador(Jogador * jogador, Jogo *jogo)
