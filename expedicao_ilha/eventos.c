@@ -4,8 +4,8 @@
 
 void verificar_evento(Jogador *jogador, Jogo *jogo)
 {
-    int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
-    int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
+    int coluna = (int)(jogador->posicao_personagem.x + 16) / TAMANHO;
+    int linha = (int)(jogador->posicao_personagem.y + 16) / TAMANHO;
     if (linha < 0 || linha >= jogo->linhas ||
             coluna < 0 || coluna >= jogo->colunas)
     {
