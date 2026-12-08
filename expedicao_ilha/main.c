@@ -23,7 +23,7 @@ static int nova_partida(Jogo *j, Jogador *jogador)
 static void desenhar_jogo(Jogo *j, Jogador *jogador)
 {
     desenhar_mapa(j);
-    desenhar_eventos(j); x
+    desenhar_eventos(j); 
     desenhar_jogador(jogador);
     desenhar_aviso_saida(j);
     desenhar_hud(jogador, j);
