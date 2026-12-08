@@ -14,6 +14,8 @@ int carregar_mapa(const char *carregaMapa, Jogo *j)
 
     else
     {
+
+
         int l, c;
         j->cristais = 0;
         if (fscanf(arquivo, "%d %d %d %d", &j->linhas, &j->colunas, &j->energia, &j->MetaCristais) != 4)
@@ -30,6 +32,7 @@ int carregar_mapa(const char *carregaMapa, Jogo *j)
             fclose(arquivo);
             return 0;
         }
+
 
         int conta_P = 0;
         int conta_S = 0;
@@ -71,6 +74,7 @@ int carregar_mapa(const char *carregaMapa, Jogo *j)
         return 1;
     }
 }
+
 
 void desenhar_mapa(Jogo *j)
 {
