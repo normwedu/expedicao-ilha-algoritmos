@@ -1,6 +1,7 @@
 #ifndef JOGO_H
 #define JOGO_H
 #define MAX_LINHAS 20
+#define TAMANHO 32
 #define MAX_COLUNAS 40
 #define COR_AREIA (Color){ 236, 214, 160, 255 }
 #define COR_AGUA (Color){ 64, 156, 200, 255 }
