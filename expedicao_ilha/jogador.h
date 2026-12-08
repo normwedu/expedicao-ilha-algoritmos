@@ -4,7 +4,6 @@
 #include "raylib.h"
 #include "jogo.h"
 
-#define ENERGIA 40
 
 typedef struct {
     Vector2 posicao_personagem;
