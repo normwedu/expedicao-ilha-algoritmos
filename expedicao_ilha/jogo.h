@@ -16,7 +16,6 @@ typedef struct
     int cristais;
     int MetaCristais;
     int energia;
-    int sair;
     int totalCristais;
     int venceu;
     float avisoSaida;
