@@ -4,28 +4,6 @@
 
 void verificar_evento(Jogador *jogador, Jogo *jogo)
 {
-    int coluna_esquerda = (int)jogador->posicao_personagem.x / 32;
-    int coluna_direita = (int)(jogador->posicao_personagem.x + 31) / 32;
-    int linha_superior = (int)jogador->posicao_personagem.y / 32;
-    int linha_inferior = (int)(jogador->posicao_personagem.y + 31) / 32;
-    int l, c;
-
-    for (l = linha_superior; l <= linha_inferior; l++)
-    {
-        for (c = coluna_esquerda; c <= coluna_direita; c++)
-        {
-            if (jogo->mapa[l][c] == 'A')
-            {
-                jogador->energia -= 5;
-                jogador->energia_perdida += 5;
-                jogador->armadilhas++;
-                jogo->mensagem = "Armadilha! -5 de energia";
-                jogo->tempoMensagem = 2.0f;
-                jogo->mapa[l][c] = '.';
-            }
-        }
-    }
-
     int coluna = (int)(jogador->posicao_personagem.x + 16) / 32;
     int linha = (int)(jogador->posicao_personagem.y + 16) / 32;
     if (linha < 0 || linha >= jogo->linhas ||
@@ -45,6 +23,15 @@ void verificar_evento(Jogador *jogador, Jogo *jogo)
         jogador->energia_recuperada += 9;
         jogador->recargas++;
         jogo->mensagem = "Recarga! +9 de energia";
+        jogo->tempoMensagem = 2.0f;
+        jogo->mapa[linha][coluna] = '.';
+    }
+            else if (evento == 'A')
+    {
+        jogador->energia -= 5;
+        jogador->energia_perdida += 5;
+        jogador->armadilhas++;
+        jogo->mensagem = "Armadilha! -5 de energia";
         jogo->tempoMensagem = 2.0f;
         jogo->mapa[linha][coluna] = '.';
     }
