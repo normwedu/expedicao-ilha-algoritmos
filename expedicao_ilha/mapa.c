@@ -19,7 +19,7 @@ int carregar_mapa(const char *carregaMapa, Jogo *j)
 
         int l, c;
         j->cristais = 0;
-        if (fscanf(arquivo, "%d %d %d %d", &j->linhas, &j->colunas, &j->energia, &j->MetaCristais) != 4)
+        if (fscanf(arquivo, "%d %d %d %d ", &j->linhas, &j->colunas, &j->energia, &j->MetaCristais) != 4)
         {
             printf("Erro ao ler o cabecalho! Arquivo corrompido!\n");
             fclose(arquivo);
@@ -46,7 +46,7 @@ int carregar_mapa(const char *carregaMapa, Jogo *j)
                 fclose(arquivo);
                 return 0;
             }
-         
+
             for(c = 0; c < j->colunas; c++)
             { if (strchr("#.PSCRAE", linha[c]) == NULL)
                 {
@@ -95,8 +95,8 @@ void desenhar_mapa(Jogo *j)
     int l, c;
 
     for (l = 0; l < j->linhas; l++)
-    {  
-        
+    {
+
         for (c = 0; c < j->colunas; c++)
         {
             int x = c * 32;
@@ -111,7 +111,7 @@ void desenhar_mapa(Jogo *j)
                 DrawRectangle(x, y, 32, 32, COR_AREIA);
             }
 
-            
+
         }
     }
 }
