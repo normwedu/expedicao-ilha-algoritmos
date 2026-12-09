@@ -3,62 +3,11 @@
 #include "eventos.h"
 #include <raylib.h>
 #include <stdio.h>
-#include <string.h>
-
-static int arquivo_mapa_valido(const char *nome)
-{
-    FILE *arquivo = fopen(nome, "r");
-    char linha[256];
-    int linhas, colunas, energia, meta, l, c, ch;
-
-    if (arquivo == NULL)
-        return 0;
-
-    if (fscanf(arquivo, "%d %d %d %d", &linhas, &colunas, &energia, &meta) != 4)
-    {
-        fclose(arquivo);
-        return 0;
-    }
-
-    while ((ch = fgetc(arquivo)) != '\n' && ch != EOF)
-        ;
-
-    for (l = 0; l < linhas; l++)
-    {
-        if (fgets(linha, sizeof(linha), arquivo) == NULL)
-        {
-            printf("Mapa incompleto!\n");
-            fclose(arquivo);
-            return 0;
-        }
-        linha[strcspn(linha, "\r\n")] = '\0';
-
-        if ((int)strlen(linha) != colunas)
-        {
-            printf("Linha %d do mapa com tamanho errado!\n", l + 1);
-            fclose(arquivo);
-            return 0;
-        }
-
-        for (c = 0; c < colunas; c++)
-        {
-            if (strchr("#.PSCRAE", linha[c]) == NULL)
-            {
-                printf("Simbolo invalido '%c' no mapa!\n", linha[c]);
-                fclose(arquivo);
-                return 0;
-            }
-        }
-    }
-
-    fclose(arquivo);
-    return 1;
-}
 
 
 static int nova_partida(Jogo *j, Jogador *jogador)
 {
-       if (!arquivo_mapa_valido("mapa1.txt") || !carregar_mapa("mapa1.txt", j))
+          if (!carregar_mapa("mapa1.txt", j))
     {
         return 0;
     }
@@ -74,7 +23,7 @@ static int nova_partida(Jogo *j, Jogador *jogador)
 static void desenhar_jogo(Jogo *j, Jogador *jogador)
 {
     desenhar_mapa(j);
-    desenhar_eventos(j);
+    desenhar_eventos(j); 
     desenhar_jogador(jogador);
     desenhar_aviso_saida(j);
     desenhar_hud(jogador, j);
@@ -99,8 +48,8 @@ int main ()
     InitWindow(576, 320 + HUD_ALTURA, "Expedição na Ilha dos Algoritmos");
     SetTargetFPS(30);
     SetExitKey(KEY_NULL);
-    if (arquivo_mapa_valido("mapa1.txt") && carregar_mapa("mapa1.txt", &j))
-    {
+      if (carregar_mapa("mapa1.txt", &j))
+      {
         iniciar_jogador(&jogador, &j);
     }
     else
